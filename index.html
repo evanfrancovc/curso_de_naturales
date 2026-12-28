@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curso de Ciencias Naturales</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f3f1ff;color:#221d3f;margin:0;padding:16px}
+.panel{max-width:640px;margin:0 auto}
+label{display:block;font-weight:600;margin:12px 0 4px}
+select,input,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #dad5f5;background:#fff;color:inherit;width:100%;box-sizing:border-box}
+button{background:#5b45e0;color:#fff;border-color:#5b45e0;font-weight:700;margin-top:12px;cursor:pointer}
+button.sec{background:#fff;color:#5b45e0}
+button.op{background:#fff;color:inherit;border-color:#dad5f5;font-weight:400;text-align:left}
+button:disabled{cursor:default}
+button.bien{border-color:#2e9e5b;background:#eafaf0}button.mal{border-color:#d9534f;background:#fdeeee}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #221d3f;outline-offset:2px}
+a{color:#5b45e0}
+h2{margin:24px 0 0}
+h3{margin:0 0 6px}
+.card{background:#fff;border:2px solid #dad5f5;border-radius:14px;padding:16px;margin-top:12px}
+.ok{border-color:#2e9e5b;background:#eafaf0}.bad{border-color:#d9534f;background:#fdeeee}
+.preg{font-size:20px;font-weight:700;margin:0;overflow-wrap:anywhere}
+.tip{color:#6a6590;font-size:14px}
+.leccion p{line-height:1.6;margin:0 0 14px}
+summary{cursor:pointer;font-weight:700}
+.dibujo{display:block;width:100%;height:auto;border-radius:10px}
+.dibujo .punto{fill:#fff;stroke:#5b45e0;stroke-width:4}
+.dibujo text{font:700 22px system-ui,sans-serif;fill:#221d3f;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dibujo .toca{cursor:pointer}
+.dibujo .toca:focus{outline:none}.dibujo .toca:focus-visible .punto{stroke:#221d3f;stroke-width:8}
+.dibujo .elegido .punto{fill:#5b45e0}.dibujo .elegido text,.dibujo .acierto text,.dibujo .error text{fill:#fff}
+.dibujo .acierto .punto{fill:#2e9e5b;stroke:#fff}.dibujo .error .punto{fill:#d9534f;stroke:#fff}
+@media screen and (max-width:480px){.dibujo .punto{r:27px}.dibujo text{font-size:30px}}
+.partes{list-style:none;margin:12px 0 0;padding:0}
+.partes button{background:#fff;color:inherit;border-color:#dad5f5;font-weight:400;text-align:left;margin-top:8px}
+.partes button[aria-pressed=true]{border-color:#5b45e0;background:#f3f1ff}
+.pasos{padding-left:24px}.pasos li{margin-bottom:6px}
+/* Hojas */
+.hoja{background:#fff;margin:16px auto;box-sizing:border-box;padding:14mm;box-shadow:0 2px 12px #0002;width:var(--w);min-height:var(--h);color:#000;font-size:13px}
+.cab{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5mm}
+.hoja h2{font-size:16px;margin:0 0 4mm}
+.hoja h3{font-size:15px;margin:0 0 1mm}
+.hoja p{margin:0 0 3mm}
+.lista{margin:0;padding:0;list-style:none}
+.preguntas li{margin-bottom:4mm}
+.preguntas div{padding-left:5mm}
+.texto p{font-size:14px;line-height:1.5;margin-bottom:4mm}
+.renglon{border-bottom:.3mm solid #888;height:9mm}
+.hoja .dibujo{max-height:105mm;border:.3mm solid #888;margin-bottom:4mm}
+.hoja .dibujo .punto{stroke:#000;stroke-width:2;r:18px}.hoja .dibujo text{font-size:22px}
+.hoja ul,.hoja ol{margin:0 0 4mm}
+.hoja table{width:100%;border-collapse:collapse}
+.hoja td,.hoja th{border:.3mm solid #888;padding:0 2mm;height:8mm;text-align:left}
+#vista{overflow-x:auto}
+@media print{body{background:#fff;padding:0}.panel{display:none}#vista{overflow:visible}.hoja{margin:0;box-shadow:none;min-height:0;break-after:page}.hoja:last-child{break-after:auto}}
+</style>
+<style id="papelcss"></style>
+</head>
+<body>
+<main class="panel" id="app"></main>
+<div id="vista"></div>
+<script src="temas.js"></script>
+<script src="dibujos.js"></script>
+<script src="juegos.js"></script>
+<script src="ejercicios.js"></script>
+<script src="/supabase.js"></script>
+<script src="cuenta.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
+const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
+const p=(textContent,className)=>el("p",{textContent,className:className||""});
+const enlace=(href,textContent)=>el("a",{href,textContent});
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sel=Object.assign({nivel:1,papel:"carta"},rd("naturales:eleccion"));
+const PAPEL={carta:{w:215.9,h:279.4,size:"letter"},a4:{w:210,h:297,size:"A4"}};
+let enMenu=true;
+const semilla=()=>1000+Math.floor(Math.random()*9000);
+const semillaJuego=()=>semilla()*7919+Date.now()%7919;
+const trofeo=(tema,total)=>{const r=Cuenta.record(`${sel.nivel}:${tema}`);return r!=null?` · 🏆 ${r}/${total}`:""};
+function lista(id,etiqueta,opciones){
+ const s=el("select",{id});opciones.forEach(([v,t])=>s.add(new Option(t,v)));s.value=sel[id];
+ s.onchange=()=>{sel[id]=id==="nivel"?+s.value:s.value;wr("naturales:eleccion",sel);menu();$(id).focus()};
+ return[el("label",{htmlFor:id,textContent:etiqueta}),s];
+}
+// ----- Dibujos con puntos -----
+// alTocar(i): qué hace un toque en el punto i. Sin él, el dibujo es solo para mirar o imprimir.
+function dibujo(d,{alTocar,mudo}={}){
+ const NS="http://www.w3.org/2000/svg",nodo=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const x in a)n.setAttribute(x,a[x]);n.append(...k);return n};
+ const svg=nodo("svg",{viewBox:`0 0 700 ${d.alto}`,class:"dibujo",role:alTocar?"group":"img","aria-label":d.t+". Dibujo con puntos numerados."},...d.formas.map(([t,a])=>nodo(t,a)));
+ const puntos=d.puntos.map(([n,x,y],i)=>{
+  const g=nodo("g",{},nodo("circle",{class:"punto",cx:x,cy:y,r:20}),nodo("text",{x,y},String(i+1)));
+  if(alTocar){g.setAttribute("class","toca");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",mudo?"Punto "+(i+1):n);
+   g.onclick=()=>alTocar(i);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();alTocar(i)}}}
+  svg.append(g);return g;
+ });
+ return{svg,marcar:(i,clase)=>puntos[i].setAttribute("class","toca "+clase)};
+}
+function explorar(){
+ enMenu=false;$("vista").replaceChildren();
+ const d=DIBUJOS[sel.nivel],m=dibujo(d,{alTocar:elegir}),zona=el("div",{className:"card"},p("Toca un número del dibujo o un nombre de la lista."));
+ zona.setAttribute("aria-live","polite");
+ const botones=d.puntos.map(([n],i)=>{const b=btn(`${i+1}. ${n}`,()=>elegir(i));b.setAttribute("aria-pressed","false");return b});
+ function elegir(i){
+  d.puntos.forEach((_,j)=>{m.marcar(j,j===i?"elegido":"");botones[j].setAttribute("aria-pressed",j===i)});
+  zona.replaceChildren(el("h3",{textContent:`${i+1}. ${d.puntos[i][0]}`}),p(d.puntos[i][3]));zona.scrollIntoView({block:"nearest"});
+ }
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),el("h1",{textContent:"🔎 "+d.t}),el("div",{className:"card"},m.svg,p(d.nota,"tip")),zona,
+  el("ul",{className:"partes"},...botones.map(b=>el("li",{},b))),btn("🎯 Jugar: encuentra las partes",jugarDibujo));
+ window.scrollTo(0,0);
+}
+function jugarDibujo(){
+ enMenu=false;$("vista").replaceChildren();
+ const d=DIBUJOS[sel.nivel],orden=revolver(d.puntos.map((_,i)=>i),azar(semillaJuego())),fallos=[],hechos=new Set();let i=0,bien=0,listo=false;
+ const pregunta=el("p",{className:"preg"}),cuenta=p(""),pie=el("div");pie.setAttribute("role","status");
+ const m=dibujo(d,{alTocar:tocar,mudo:true});
+ function paso(){
+  if(i>=orden.length){terminar({tema:d.id,bien,total:orden.length,fallos,otra:jugarDibujo});return}
+  listo=false;d.puntos.forEach((_,j)=>m.marcar(j,hechos.has(j)?"acierto":""));
+  cuenta.textContent=`${i+1} de ${orden.length}`;pregunta.textContent=`Toca: ${d.puntos[orden[i]][0]}`;pie.replaceChildren();
+ }
+ function tocar(j){
+  // Un punto verde ya se encontró: tocarlo otra vez no cuenta como error.
+  if(listo||hechos.has(j))return;listo=true;const a=orden[i],[n,,,exp]=d.puntos[a],si=j===a;
+  if(si){bien++;hechos.add(a)}else{m.marcar(j,"error");fallos.push({t:"En el dibujo",a:n,exp})}
+  m.marcar(a,si?"acierto":"elegido");
+  const sig=btn("Continuar",()=>{i++;paso()});
+  pie.replaceChildren(el("div",{className:"card "+(si?"ok":"bad")},p(si?"¡Correcto! 🎉":`Ese es: ${d.puntos[j][0]}. ${n} es el que quedó morado.`),p("💡 "+exp)),sig);
+  sig.focus({preventScroll:true});sig.scrollIntoView({block:"nearest"});
+ }
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),el("h1",{textContent:"🎯 "+d.t}),cuenta,el("div",{className:"card"},pregunta,m.svg),pie);
+ window.scrollTo(0,0);paso();
+}
+// ----- Ordenar los pasos -----
+function jugarOrdenar(){
+ enMenu=false;const lote=tandaOrdenar(sel.nivel,semillaJuego()),fallos=[],zona=el("div");let i=0,bien=0;
+ function paso(){
+  if(i>=lote.length){terminar({tema:"ordenar",bien,total:lote.length,fallos,otra:jugarOrdenar});return}
+  const e=lote[i],aviso=p("Toca el primero."),puestos=el("ol",{className:"pasos"});let n=0,errores=0;aviso.setAttribute("role","status");
+  const botones=e.mezcla.map(t=>{const b=btn(t,()=>{
+   if(t!==e.pasos[n]){errores++;b.classList.add("mal");aviso.textContent=`"${t}" todavía no va. Prueba otro.`;return}
+   n++;botones.forEach(x=>x.classList.remove("mal"));b.disabled=true;b.classList.add("bien");puestos.append(el("li",{textContent:t}));
+   if(n<e.pasos.length){aviso.textContent="¡Bien! ¿Cuál sigue?";const libre=botones.find(x=>!x.disabled);libre.focus({preventScroll:true});return}
+   if(errores)fallos.push({t:e.t,a:e.pasos.join(" → "),exp:e.exp});else bien++;
+   aviso.textContent="";
+   const fb=el("div",{className:"card "+(errores?"bad":"ok")},p(errores?`Lo lograste con ${errores} ${errores===1?"error":"errores"}.`:"¡Perfecto, sin errores! 🎉"),p("💡 "+e.exp)),sig=btn("Continuar",()=>{i++;paso()});
+   fb.setAttribute("role","status");zona.append(fb,sig);sig.focus({preventScroll:true});sig.scrollIntoView({block:"nearest"});
+  },"op");return b});
+  zona.replaceChildren(p(`${i+1} de ${lote.length}`),el("div",{className:"card"},p(e.t,"preg"),puestos,aviso),...botones);
+ }
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),el("h1",{textContent:"🧩 Ordena los pasos"}),p("Un punto por cada lista sin errores.","tip"),zona);
+ window.scrollTo(0,0);paso();
+}
+// ----- Experimento -----
+function partesExperimento(e){
+ return[p("Hazlo con un adulto. "+e.cuidado),el("h3",{textContent:"Necesitas"}),el("ul",{},...e.materiales.map(t=>el("li",{textContent:t}))),
+  el("h3",{textContent:"Antes de empezar, adivina"}),p(e.pregunta),el("h3",{textContent:"Pasos"}),el("ol",{},...e.pasos.map(t=>el("li",{textContent:t})))];
+}
+function experimento(){
+ enMenu=false;const e=EXPERIMENTOS[sel.nivel];
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),el("h1",{textContent:"🧪 "+e.t}),el("div",{className:"card leccion"},...partesExperimento(e)),
+  el("details",{className:"card"},el("summary",{textContent:"¿Por qué pasa? Ábrelo al terminar"}),p(e.porque)),btn("📄 Hoja para anotar",hojaExperimento,"sec"));
+ window.scrollTo(0,0);
+}
+// ----- Menú -----
+function menu(){
+ $("vista").replaceChildren();enMenu=true;
+ const fijo=Cuenta.nivelFijo();if(fijo!==null)sel.nivel=fijo;
+ const d=DIBUJOS[sel.nivel],toca=Cuenta.pendientes(k=>REPASO.has(k)),num=el("input",{id:"num",type:"number",min:1000,max:9999,value:semilla()});
+ const numero=()=>Math.min(9999,Math.max(1000,Math.floor(+num.value)||semilla()));
+ $("app").replaceChildren(
+  el("p",{},enlace("/","← Todos los cursos")),
+  el("h1",{textContent:"🌱 Curso de Ciencias Naturales"}),
+  p(Cuenta.texto(),"tip"),
+  ...(fijo===null?lista("nivel","Tu curso",NIVELES.map((t,i)=>[i,t])):[el("p",{},el("strong",{textContent:"Tu curso: "+NIVELES[fijo]}))]),
+  toca.length?btn(`🔁 Repaso de hoy (${toca.length} ${toca.length===1?"pregunta":"preguntas"})`,()=>jugar({tema:"repaso",titulo:"Repaso de hoy",lote:()=>tandaRepaso(toca,semillaJuego())}))
+   :p(Cuenta.hayRepaso()?"🔁 Hoy no toca repasar nada. ¡Vuelve mañana!":"🔁 Responde preguntas de un tema, y mañana tendrás tu primer repaso.","tip"),
+  el("h2",{textContent:"Temas de "+NIVELES[sel.nivel]}),
+  ...LECCIONES[sel.nivel].map((l,i)=>btn(`📖 ${l.t}${trofeo(l.id,l.q.length)}`,()=>leer(i),"sec")),
+  btn("🔀 10 preguntas mezcladas"+trofeo("mezclado",10),()=>jugar({tema:"mezclado",titulo:"Mezclado",lote:()=>tandaMezclada(sel.nivel,semillaJuego(),Cuenta.vista)})),
+  el("h2",{textContent:"Explorar y jugar"}),
+  btn("🔎 "+d.t,explorar,"sec"),
+  btn("🎯 Encuentra las partes"+trofeo(d.id,d.puntos.length),jugarDibujo,"sec"),
+  btn("🧩 Ordena los pasos"+trofeo("ordenar",ORDENAR[sel.nivel].length),jugarOrdenar,"sec"),
+  btn("🧪 Experimento: "+EXPERIMENTOS[sel.nivel].t,experimento,"sec"),
+  el("h2",{textContent:"Hojas para imprimir"}),
+  ...lista("papel","Papel de tu impresora",[["carta","Carta"],["a4","A4"]]),
+  btn("📄 Dibujo para completar",hojaDibujo,"sec"),
+  btn("📄 Experimento",hojaExperimento,"sec"),
+  el("label",{htmlFor:"num",textContent:"Número de hoja (el mismo número repite las mismas preguntas)"}),num,
+  ...LECCIONES[sel.nivel].map((l,i)=>btn(`📄 ${l.t}`,()=>hojaTema(i,numero()),"sec")),
+  el("details",{className:"card"},el("summary",{textContent:"ℹ️ De dónde salen los temas"}),
+   el("ul",{},
+    el("li",{},"Primaria: textos escolares del Ministerio de Educación, ",enlace("https://lapaz.bo/wp-content/uploads/2026/01/5to-ano-de-escolaridad-2025.pdf","5.º, 2025")," y ",enlace("https://lapaz.bo/wp-content/uploads/2026/01/6to-ano-de-escolaridad-2025.pdf","6.º, 2025"),"."),
+    el("li",{},"Secundaria: plan oficial (RM 1040/2022), leído en Docentes App para ",enlace("https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/1/1","1.º")," y ",enlace("https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/2/1","2.º"),"."),
+    el("li",{},"Paraba barba azul: ",enlace("https://datazone.birdlife.org/species/factsheet/blue-throated-macaw-ara-glaucogularis/text","BirdLife"),".")),
+   p("Las lecciones, las preguntas, los dibujos y los juegos se hicieron para este curso. Si tu libro dice otra cosa, pregunta a tu profesora o profesor.","tip")));
+}
+function leer(i){
+ enMenu=false;const l=LECCIONES[sel.nivel][i];
+ const h=el("h1",{textContent:l.t,tabIndex:-1});
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),h,p("En los textos oficiales: "+l.plan,"tip"),
+  el("div",{className:"card leccion"},...l.p.flatMap(([s,t])=>[el("h3",{textContent:s}),p(t)])),
+  btn(`▶️ Responder ${l.q.length} preguntas`,()=>jugar({tema:l.id,titulo:l.t,leccion:l,lote:()=>tandaTema(sel.nivel,i,semillaJuego())})));
+ window.scrollTo(0,0);h.focus({preventScroll:true});
+}
+function terminar({tema,bien,total,fallos,otra}){
+ Cuenta.guardar({f:new Date().toISOString(),nivel:sel.nivel,tema,bien,total});
+ const h=el("h1",{textContent:"¡Ronda terminada!",tabIndex:-1});
+ $("app").replaceChildren(h,el("div",{className:"card ok"},p(`${bien} / ${total}`,"preg")),
+  ...(fallos.length?[el("h2",{textContent:"Para repasar"}),...fallos.map(e=>el("div",{className:"card"},p(e.t),el("strong",{textContent:e.a}),p(e.exp)))]:[]),
+  ...(otra?[btn("Otra ronda",otra)]:[]),btn("Volver al menú",menu,"sec"));
+ window.scrollTo(0,0);h.focus({preventScroll:true});
+}
+function jugar(op){
+ enMenu=false;const {tema,titulo,leccion}=op,lote=op.lote(),fallos=[];let i=0,bien=0;
+ // Al salir a mitad de la ronda, las preguntas ya respondidas también se guardan en la cuenta.
+ const salir=()=>{if(i<lote.length)Cuenta.sincronizar();menu()};
+ // La lección queda cerrada: primero intenta recordar.
+ const texto=leccion&&el("details",{className:"card leccion"},el("summary",{textContent:"Ver la lección otra vez"}),...leccion.p.flatMap(([s,t])=>[el("h3",{textContent:s}),p(t)]));
+ const zona=el("div");
+ $("app").replaceChildren(btn("← Menú",salir,"sec"),el("h1",{textContent:titulo}),...(texto?[texto]:[]),zona);
+ window.scrollTo(0,0);
+ const paso=()=>{
+  if(i>=lote.length){terminar({tema,bien,total:lote.length,fallos,otra:tema==="repaso"?null:()=>jugar(op)});return}
+  const e=lote[i];let listo=false;
+  const botones=e.ops.map(o=>{const b=btn(o,()=>responder(b),"op");b.correcta=o===e.a;return b});
+  function responder(b){
+   if(listo)return;listo=true;const acierto=b.correcta;
+   if(acierto)bien++;else fallos.push(e);
+   if(e.k)Cuenta.marcar(e.k,acierto);
+   botones.forEach(x=>{x.disabled=true;if(x.correcta)x.classList.add("bien")});if(!acierto)b.classList.add("mal");
+   const fb=el("div",{className:"card "+(acierto?"ok":"bad")},p(acierto?"¡Correcto! 🎉":`Casi. La respuesta es: ${e.a}`),p("💡 "+e.exp));
+   fb.setAttribute("role","status");
+   const sig=btn("Continuar",()=>{i++;paso()});zona.append(fb,sig);sig.focus({preventScroll:true});sig.scrollIntoView({block:"nearest"});
+  }
+  zona.replaceChildren(p(`Pregunta ${i+1} de ${lote.length}`),
+   el("div",{className:"card"},p(e.t,"preg")),...botones);
+ };
+ paso();
+}
+// ----- Hojas -----
+const datos=()=>el("div",{className:"cab"},el("span",{textContent:"Nombre: ______________________"}),el("span",{textContent:"Fecha: ______________"}));
+const renglones=n=>Array.from({length:n},()=>el("div",{className:"renglon"}));
+const ABC="abc",titulo=t=>el("h2",{textContent:t});
+const preguntaHoja=(e,i)=>el("li",{},el("strong",{textContent:`${i+1}) ${e.t}`}),...e.ops.map((o,j)=>el("div",{textContent:`${ABC[j]}) ${o}`})));
+const respuestaHoja=(e,i)=>el("li",{},p(`${i+1}) ${ABC[e.ops.indexOf(e.a)]}) ${e.a}${/[.?!]$/.test(e.a)?"":"."} ${e.exp}`));
+function mostrarHojas(paginas){
+ enMenu=false;const f=PAPEL[sel.papel];
+ $("papelcss").textContent=`@page{size:${f.size};margin:0}`;
+ $("vista").replaceChildren(...paginas.map(k=>{const h=el("section",{className:"hoja"},...k);h.style.setProperty("--w",f.w+"mm");h.style.setProperty("--h",f.h+"mm");return h}));
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),btn("🖨️ Imprimir",()=>window.print()),p("Imprime al 100 %. La última página tiene las respuestas: sepárala antes de resolver.","tip"));
+ window.scrollTo(0,0);
+}
+function hojaDibujo(){
+ const d=DIBUJOS[sel.nivel],t=`Naturales · ${NIVELES[sel.nivel]} · ${d.t}`;
+ const tabla=lleno=>el("table",{},el("tr",{},...["N.º","Nombre",lleno?"Explicación":"¿Qué sabes de esta parte?"].map(x=>el("th",{textContent:x}))),
+  ...d.puntos.map(([n,,,exp],i)=>el("tr",{},...[i+1,lleno?n:"",lleno?exp:""].map((x,c)=>{const td=el("td",{textContent:x});td.style.width=["10mm","42mm","auto"][c];if(!lleno)td.style.height="12mm";return td}))));
+ mostrarHojas([[datos(),titulo(t),p("Escribe el nombre de cada número y algo que sepas. Palabras: "+d.puntos.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,"es")).join(", ")+"."),dibujo(d).svg,tabla(false),p(""),p(d.nota)],
+  [titulo("Respuestas · "+t),dibujo(d).svg,tabla(true)]]);
+}
+function hojaExperimento(){
+ const e=EXPERIMENTOS[sel.nivel];
+ mostrarHojas([[datos(),titulo(`Naturales · Experimento · ${e.t}`),el("div",{className:"texto"},...partesExperimento(e)),el("strong",{textContent:"Yo creo que pasará esto (mi hipótesis):"}),...renglones(3)],
+  [titulo(`Mis resultados · ${e.t}`),el("strong",{textContent:"Lo que vi (con palabras y dibujos):"}),...renglones(10),p(""),el("strong",{textContent:"¿Acerté? ¿Por qué creo que pasó?"}),...renglones(5)],
+  [titulo(`Para leer al final · ${e.t}`),el("div",{className:"texto"},el("h3",{textContent:"¿Por qué pasa?"}),p(e.porque))]]);
+}
+function hojaTema(i,n){
+ const l=LECCIONES[sel.nivel][i],lote=tandaTema(sel.nivel,i,n),t=`Naturales · ${NIVELES[sel.nivel]} · ${l.t}`;
+ mostrarHojas([
+  [datos(),titulo(t),el("div",{className:"texto"},...l.p.flatMap(([s,x])=>[el("h3",{textContent:s}),p(x)])),el("strong",{textContent:"Explica con tus palabras lo más importante:"}),...renglones(4)],
+  [titulo(`Preguntas · ${l.t} · Hoja ${n}`),el("ul",{className:"lista preguntas"},...lote.map(preguntaHoja))],
+  [titulo(`Respuestas · ${l.t} · Hoja ${n}`),el("ul",{className:"lista"},...lote.map(respuestaHoja)),p("La explicación con tus palabras es libre: léela con un adulto.")]]);
+}
+$("app").replaceChildren(p("Cargando…"));
+Cuenta.iniciar(()=>{if(enMenu)menu()});
+</script>
+</body>
+</html>
