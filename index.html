@@ -63,6 +63,7 @@ summary{cursor:pointer;font-weight:700}
 <script src="temas.js"></script>
 <script src="dibujos.js"></script>
 <script src="juegos.js"></script>
+<script src="lecturas.js"></script>
 <script src="ejercicios.js"></script>
 <script src="/supabase.js"></script>
 <script src="cuenta.js"></script>
@@ -190,6 +191,7 @@ function menu(){
   btn("📄 Experimento",hojaExperimento,"sec"),
   el("label",{htmlFor:"num",textContent:"Número de hoja (el mismo número repite las mismas preguntas)"}),num,
   ...LECCIONES[sel.nivel].map((l,i)=>btn(`📄 ${l.t}`,()=>hojaTema(i,numero()),"sec")),
+  ...(OPCIONALES[sel.nivel].length?[el("h2",{textContent:"Lectura opcional"}),p("Cultura general. No es parte del curso ni de los exámenes.","tip"),...OPCIONALES[sel.nivel].map(l=>btn("🌐 "+l.t,()=>leerOpcional(l),"sec"))]:[]),
   el("details",{className:"card"},el("summary",{textContent:"ℹ️ De dónde salen los temas"}),
    el("ul",{},
     el("li",{},"Primaria: textos escolares del Ministerio de Educación, ",enlace("https://lapaz.bo/wp-content/uploads/2026/01/5to-ano-de-escolaridad-2025.pdf","5.º, 2025")," y ",enlace("https://lapaz.bo/wp-content/uploads/2026/01/6to-ano-de-escolaridad-2025.pdf","6.º, 2025"),"."),
@@ -203,6 +205,14 @@ function leer(i){
  $("app").replaceChildren(btn("← Menú",menu,"sec"),h,p("En los textos oficiales: "+l.plan,"tip"),
   el("div",{className:"card leccion"},...l.p.flatMap(([s,t])=>[el("h3",{textContent:s}),p(t)])),
   btn(`▶️ Responder ${l.q.length} preguntas`,()=>jugar({tema:l.id,titulo:l.t,leccion:l,lote:()=>tandaTema(sel.nivel,i,semillaJuego())})));
+ window.scrollTo(0,0);h.focus({preventScroll:true});
+}
+// Lectura opcional: solo se lee. No guarda avance ni tiene preguntas.
+function leerOpcional(l){
+ enMenu=false;const h=el("h1",{textContent:l.t,tabIndex:-1});
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),h,el("div",{className:"card"},el("strong",{textContent:"ℹ️ "+l.aviso})),
+  el("div",{className:"card leccion"},...l.p.flatMap(([s,t])=>[el("h3",{textContent:s}),p(t)]),p("Fuente: ","tip")));
+ $("app").querySelector(".leccion p:last-child").append(enlace(...l.fuente));
  window.scrollTo(0,0);h.focus({preventScroll:true});
 }
 function terminar({tema,bien,total,fallos,otra}){

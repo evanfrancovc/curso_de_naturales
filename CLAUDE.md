@@ -12,6 +12,7 @@ Las reglas completas están en el `CLAUDE.md` del repositorio de la página prin
 - Los temas de Física y Química (mezclas, tabla periódica, medidas, calor, energía eléctrica) van en sus propios cursos.
 - Experimentos: solo con cosas de casa, sin fuego ni productos peligrosos, y siempre con un adulto.
 - Pubertad, alimentación y salud: datos claros y con respeto, sin consejos médicos ni comentarios sobre el cuerpo de nadie. La sexualidad y la reproducción humana están solo en secundaria, con aprobación del 👨: lección escolar de ciencias y salud, sin dibujos explícitos.
+- `lecturas.js` tiene lecturas opcionales de cultura general. Por decisión del 👨, la identidad de género está solo ahí: no la pongas en lecciones, preguntas, avance, hojas ni exámenes.
 - Un cambio en `temas.js` puede cambiar las hojas ya impresas con el mismo número: avisa.
 - El avance vive en `public.progress` con `course = "naturales"`, y en `localStorage` con el prefijo `naturales:`. Si agregas un dato, agrégalo también en `juntar`, `completo` y `falta`.
 - Las preguntas son públicas: sirven para practicar, no para certificados.
