@@ -52,22 +52,25 @@ summary{cursor:pointer;font-weight:700}
 .hoja ul,.hoja ol{margin:0 0 4mm}
 .hoja table{width:100%;border-collapse:collapse}
 .hoja td,.hoja th{border:.3mm solid #888;padding:0 2mm;height:8mm;text-align:left}
-#vista{overflow-x:auto}
+#vista{overflow-x:auto}#vista:empty{display:none}
 @media print{body{background:#fff;padding:0}.panel{display:none}#vista{overflow:visible}.hoja{margin:0;box-shadow:none;min-height:0;break-after:page}.hoja:last-child{break-after:auto}}
+/* Alto para tocarlo con el dedo */
+a[href="/"]{display:inline-block;padding:12px 0}
 </style>
 <style id="papelcss"></style>
 </head>
 <body>
 <main class="panel" id="app"></main>
-<div id="vista"></div>
+<div id="vista" role="region" aria-label="Hojas para imprimir" tabindex="0"></div>
 <script src="temas.js"></script>
 <script src="dibujos.js"></script>
 <script src="juegos.js"></script>
 <script src="lecturas.js"></script>
 <script src="ejercicios.js"></script>
 <script src="/supabase.js"></script>
-<script src="cuenta.js"></script>
+<script src="/comun/v1/avance.js"></script>
 <script>
+const Cuenta=crearAvance({curso:"naturales",prefijo:"naturales",partes:["box"],porNivel:true});
 const $=id=>document.getElementById(id);
 function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
 const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
@@ -260,7 +263,7 @@ function mostrarHojas(paginas){
  enMenu=false;const f=PAPEL[sel.papel];
  $("papelcss").textContent=`@page{size:${f.size};margin:0}`;
  $("vista").replaceChildren(...paginas.map(k=>{const h=el("section",{className:"hoja"},...k);h.style.setProperty("--w",f.w+"mm");h.style.setProperty("--h",f.h+"mm");return h}));
- $("app").replaceChildren(btn("← Menú",menu,"sec"),btn("🖨️ Imprimir",()=>window.print()),p("Imprime al 100 %. La última página tiene las respuestas: sepárala antes de resolver.","tip"));
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),el("h1",{textContent:"Hoja para imprimir"}),btn("🖨️ Imprimir",()=>window.print()),p("Imprime al 100 %. La última página tiene las respuestas: sepárala antes de resolver.","tip"));
  window.scrollTo(0,0);
 }
 function hojaDibujo(){

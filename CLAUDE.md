@@ -4,7 +4,7 @@ Las reglas completas están en el `CLAUDE.md` del repositorio de la página prin
 
 ## Lo propio de este curso
 
-- Contenido: `temas.js` (6 lecciones en primaria y 7 en secundaria, con 7 preguntas), `dibujos.js` (un dibujo con puntos por curso) y `juegos.js` (listas para ordenar y experimentos). `ejercicios.js` arma las rondas, `cuenta.js` guarda el avance e `index.html` lo muestra e imprime.
+- Contenido: `temas.js` (6 lecciones en primaria y 7 en secundaria, con 7 preguntas), `dibujos.js` (un dibujo con puntos por curso) y `juegos.js` (listas para ordenar y experimentos). `ejercicios.js` arma las rondas, `comun/v1/avance.js` de la página principal guarda el avance e `index.html` lo muestra e imprime.
 - Los niveles van de 0 a 3: 5.º y 6.º de primaria, 1.º y 2.º de secundaria.
 - En las preguntas, la correcta va primero y solo una opción puede ser válida.
 - El repaso usa las 5 cajas de Inglés. El nombre de cada pregunta es su lección y su posición (`suelo:3`): agrega preguntas solo al final y no cambies el `id` de las lecciones ni de los dibujos, porque se mezclaría el avance.
@@ -14,7 +14,7 @@ Las reglas completas están en el `CLAUDE.md` del repositorio de la página prin
 - Pubertad, alimentación y salud: datos claros y con respeto, sin consejos médicos ni comentarios sobre el cuerpo de nadie. La sexualidad y la reproducción humana están solo en secundaria, con aprobación del 👨: lección escolar de ciencias y salud, sin dibujos explícitos.
 - `lecturas.js` tiene lecturas opcionales de cultura general. Por decisión del 👨, la identidad de género está solo ahí: no la pongas en lecciones, preguntas, avance, hojas ni exámenes.
 - Un cambio en `temas.js` puede cambiar las hojas ya impresas con el mismo número: avisa.
-- El avance vive en `public.progress` con `course = "naturales"`, y en `localStorage` con el prefijo `naturales:`. Si agregas un dato, agrégalo también en `juntar`, `completo` y `falta`.
+- El avance vive en `public.progress` con `course = "naturales"`, y en `localStorage` con el prefijo `naturales:`. Si agregas un dato, agrégalo también en `juntar` y `falta` de `comun/v1/avance.js`, y prueba los seis cursos que lo usan.
 - Las preguntas son públicas: sirven para practicar, no para certificados.
 
 ## Lo mínimo, si no puedes abrir las reglas completas
