@@ -138,10 +138,10 @@ const DIBUJOS=[
  ...[190,210,230].map(y=>camino(`M20,${y}H215`,"none",{stroke:"#f0b429","stroke-width":4})),
  camino("M288,190L508,218M288,230L508,218","none",{stroke:"#f0b429","stroke-width":3,"stroke-dasharray":"8 6"})],
  puntos:[
- ["Córnea",172,262,"Capa transparente de adelante. Protege el ojo y empieza a enfocar la luz."],
+ ["Córnea",194,256,"Capa transparente de adelante. Protege el ojo y empieza a enfocar la luz."],
  ["Iris",250,100,"Parte de color. Abre o cierra la pupila según la cantidad de luz."],
  ["Pupila",228,210,"Abertura por donde entra la luz. Se achica cuando hay mucha."],
- ["Cristalino",290,290,"Lente que cambia de forma para enfocar de cerca o de lejos."],
+ ["Cristalino",284,264,"Lente que cambia de forma para enfocar de cerca o de lejos."],
  ["Retina",505,125,"Capa del fondo. Convierte la luz en señales nerviosas."],
  ["Nervio óptico",612,288,"Lleva las señales de la retina al cerebro."]]}
 ]

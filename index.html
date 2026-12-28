@@ -83,6 +83,8 @@ const PAPEL={carta:{w:215.9,h:279.4,size:"letter"},a4:{w:210,h:297,size:"A4"}};
 let enMenu=true;
 const semilla=()=>1000+Math.floor(Math.random()*9000);
 const semillaJuego=()=>semilla()*7919+Date.now()%7919;
+// Lo que no está en el plan boliviano se marca en el menú y en la hoja.
+const ampliacion=l=>l.plan.startsWith("Ampliación")?" (ampliación)":"";
 const trofeo=(tema,total)=>{const r=Cuenta.record(`${sel.nivel}:${tema}`);return r!=null?` · 🏆 ${r}/${total}`:""};
 function lista(id,etiqueta,opciones){
  const s=el("select",{id});opciones.forEach(([v,t])=>s.add(new Option(t,v)));s.value=sel[id];
@@ -184,7 +186,7 @@ function menu(){
    :p(Cuenta.hayRepaso()?"🔁 Hoy no toca repasar nada. ¡Vuelve mañana!":"🔁 Responde preguntas de un tema, y mañana tendrás tu primer repaso.","tip"),
   el("h2",{textContent:"Temas de "+NIVELES[sel.nivel]}),
   ...GRUPOS.flatMap(([g,ids])=>{const suyas=LECCIONES[sel.nivel].map((l,i)=>[l,i]).filter(([l])=>ids.includes(l.id));
-   return suyas.length?[el("h3",{className:"grupo",textContent:g}),...suyas.map(([l,i])=>btn(`📖 ${l.t}${trofeo(l.id,l.q.length)}`,()=>leer(i),"sec"))]:[]}),
+   return suyas.length?[el("h3",{className:"grupo",textContent:g}),...suyas.map(([l,i])=>btn(`📖 ${l.t}${ampliacion(l)}${trofeo(l.id,l.q.length)}`,()=>leer(i),"sec"))]:[]}),
   el("h3",{className:"grupo",textContent:"De todos los temas"}),
   btn("🔀 10 preguntas mezcladas"+trofeo("mezclado",10),()=>jugar({tema:"mezclado",titulo:"Mezclado",lote:()=>tandaMezclada(sel.nivel,semillaJuego(),Cuenta.vista)})),
   el("h2",{textContent:"Explorar y jugar"}),
@@ -285,7 +287,7 @@ function hojaExperimento(){
   [titulo(`Para leer al final · ${e.t}`),el("div",{className:"texto"},el("h3",{textContent:"¿Por qué pasa?"}),p(e.porque))]]);
 }
 function hojaTema(i,n){
- const l=LECCIONES[sel.nivel][i],lote=tandaTema(sel.nivel,i,n),t=`Naturales · ${NIVELES[sel.nivel]} · ${l.t}`;
+ const l=LECCIONES[sel.nivel][i],lote=tandaTema(sel.nivel,i,n),t=`Naturales · ${NIVELES[sel.nivel]} · ${l.t}${ampliacion(l)}`;
  mostrarHojas([
   [datos(),titulo(t),el("div",{className:"texto"},...l.p.flatMap(([s,x])=>[el("h3",{textContent:s}),p(x)])),el("strong",{textContent:"Explica con tus palabras lo más importante:"}),...renglones(4)],
   [titulo(`Preguntas · ${l.t} · Hoja ${n}`),el("ul",{className:"lista preguntas"},...lote.map(preguntaHoja))],
