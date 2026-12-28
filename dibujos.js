@@ -146,3 +146,85 @@ const DIBUJOS=[
  ["Nervio óptico",612,288,"Lleva las señales de la retina al cerebro."]]}
 ]
 ];
+// Dibujos que solo acompañan una lección (material.js): no tienen juego ni guardan avance.
+const flecha=(x1,y1,x2,y2,color="#4b4668")=>{const a=Math.atan2(y2-y1,x2-x1),q=(d)=>`${(x2-16*Math.cos(a+d)).toFixed(1)},${(y2-16*Math.sin(a+d)).toFixed(1)}`;
+ return[camino(`M${x1},${y1}L${x2},${y2}`,"none",{stroke:color,"stroke-width":5}),camino(`M${x2},${y2}L${q(.5)}L${q(-.5)}Z`,color,{stroke:color,"stroke-width":3})]};
+const ILUSTRACIONES={
+irespirar:{t:"Dos vueltas de la sangre",nota:"Esquema visto de frente: la derecha del cuerpo queda a tu izquierda. Rojo: sangre con mucho oxígeno. Morado: con poco. En el cuerpo toda la sangre es roja.",alto:460,formas:[
+ caja(0,0,700,460,"#fdf3ea"),
+ camino("M340,20H360V80H340Z","#cfe0ee",LINEA),
+ camino("M340,75C250,60 190,110 195,170C230,190 310,180 335,150Z","#f4b6b0",LINEA),
+ camino("M360,75C450,60 510,110 505,170C470,190 390,180 365,150Z","#f4b6b0",LINEA),
+ camino("M350,215C300,180 265,215 275,260C285,300 330,315 350,330Z","#9a7bc0",LINEA),
+ camino("M350,215C400,180 435,215 425,260C415,300 370,315 350,330Z","#e0564f",LINEA),
+ caja(220,385,260,50,"#e9d2b4",LINEA),
+ camino("M285,225C230,215 215,200 225,178","none",{stroke:"#9a7bc0","stroke-width":12}),
+ camino("M475,178C485,200 470,215 415,225","none",{stroke:"#e0564f","stroke-width":12}),
+ camino("M425,260C560,270 560,410 480,410","none",{stroke:"#e0564f","stroke-width":12}),
+ camino("M220,410C140,410 140,270 275,260","none",{stroke:"#9a7bc0","stroke-width":12}),
+ camino("M497,410L522,396V424Z","#e0564f"),camino("M264,261L240,248V276Z","#9a7bc0"),camino("M225,172L211,196H239Z","#9a7bc0"),camino("M411,226L434,209L438,236Z","#e0564f")],
+ puntos:[["Tráquea",350,48,"Por aquí entra y sale el aire."],["Pulmones",250,115,"La sangre recibe oxígeno y deja el dióxido de carbono."],["Lado derecho del corazón",316,250,"Envía a los pulmones la sangre con poco oxígeno."],["Lado izquierdo del corazón",384,250,"Empuja a todo el cuerpo la sangre con oxígeno."],["Arteria que va al cuerpo",538,330,"Lleva oxígeno y nutrientes."],["Órganos y músculos",350,410,"Usan el oxígeno y devuelven dióxido de carbono."],["Vena que vuelve",162,330,"Trae la sangre de regreso al corazón."]]},
+idigestion:{t:"El camino de la comida",nota:"Dibujo simplificado y sin escala, visto de frente. El hígado y el páncreas ayudan, pero la comida no pasa por ellos.",alto:560,formas:[
+ caja(0,0,700,560,"#fdf3ea"),
+ camino("M300,20C250,20 240,70 262,100C275,122 300,128 320,125V150C220,160 190,210 185,300V540H515V300C510,210 480,160 380,150V120C410,100 415,20 300,20Z","#f8dcc4",LINEA),
+ camino("M262,78C285,70 310,72 330,82L330,96C305,92 285,92 265,92Z","#c9504a",LINEA),
+ camino("M330,86C348,92 350,110 350,130V225","none",{stroke:"#d98a7a","stroke-width":14}),
+ camino("M344,222C400,200 445,225 435,275C425,320 370,320 340,300L330,285C355,285 368,262 344,222Z","#e58a6b",LINEA),
+ camino("M215,235C260,205 325,215 338,240C330,270 250,290 215,285Z","#9b5a3c",LINEA),
+ camino("M330,312C360,305 400,320 425,312L428,326C400,338 355,330 330,326Z","#e8c25a",LINEA),
+ camino("M240,500V360H460V500H372V530","none",{stroke:"#c98f86","stroke-width":32,"stroke-linejoin":"round"}),
+ camino("M332,300C300,330 280,385 330,390H400C430,392 430,415 400,417H305C270,418 270,443 305,444H395C425,446 425,470 395,472H275C262,474 258,482 250,490","none",{stroke:"#e8a79c","stroke-width":17,"stroke-linejoin":"round"})],
+ puntos:[["Boca",285,83,"Los dientes trituran y la saliva empieza la digestión."],["Esófago",350,170,"Empuja la comida hacia el estómago."],["Estómago",405,255,"Mezcla y ataca con jugos ácidos."],["Hígado",255,252,"Fabrica la bilis, que ayuda con las grasas."],["Páncreas",400,322,"Envía jugos al intestino delgado."],["Intestino delgado",350,431,"Aquí los nutrientes pasan a la sangre."],["Intestino grueso",240,410,"Recupera agua y forma las heces."],["Ano",372,535,"Por aquí sale lo que no se digirió."]]},
+icadena:{t:"La pirámide de la energía",nota:"Los números son un ejemplo con la regla aproximada del 10 %.",alto:430,formas:[
+ caja(0,0,700,430,"#eef8e6"),
+ camino("M60,400L130,310H570L640,400Z","#7fb65f",LINEA),camino("M138,300L208,210H492L562,300Z","#e6cf7a",LINEA),
+ camino("M216,200L286,110H414L484,200Z","#eda75e",LINEA),camino("M294,100L350,25L406,100Z","#d9695a",LINEA)],
+ puntos:[["Pasto: productor",350,355,"Guarda 10.000 unidades de energía del Sol."],["Vizcacha: consumidor primario",350,255,"Le llegan unas 1.000."],["Zorro: consumidor secundario",350,155,"Le llegan unas 100."],["Puma: consumidor terciario",350,76,"Le llegan unas 10. Los hongos y las bacterias aprovechan los restos de todos los niveles."]]},
+icuenca:{t:"Las partes de una cuenca",nota:"Dibujo simplificado y sin escala.",alto:420,formas:[
+ caja(0,0,700,420,"#dcefff"),
+ camino("M0,250L110,70L190,150L300,40L420,160L560,60L700,240V420H0Z","#b99a72",LINEA),
+ camino("M0,300C150,240 520,230 700,290V420H0Z","#9cc27a",LINEA),
+ camino("M300,40L272,72L290,68L302,80L316,66L334,74Z","#fff",LINEA),camino("M110,70L90,103L108,98L122,108L138,98Z","#fff",LINEA),camino("M560,60L532,82L552,82L564,96L578,84L590,88Z","#fff",LINEA),
+ camino("M302,82C290,150 330,190 340,250","none",{stroke:"#4c97d6","stroke-width":9}),
+ camino("M130,115C170,190 260,230 340,262","none",{stroke:"#4c97d6","stroke-width":7}),
+ camino("M556,95C520,180 420,230 345,275","none",{stroke:"#4c97d6","stroke-width":7}),
+ camino("M340,248C345,300 300,330 330,372","none",{stroke:"#4c97d6","stroke-width":18}),
+ ["ellipse",Object.assign({cx:335,cy:392,rx:170,ry:24,fill:"#4c97d6"},LINEA)],
+ caja(440,300,34,26,"#fff",LINEA),camino("M434,300L457,280L480,300Z","#d9695a",LINEA),caja(492,312,34,26,"#fff",LINEA),camino("M486,312L509,292L532,312Z","#d9695a",LINEA)],
+ puntos:[["Divisoria",420,140,"Línea de cumbres. Del otro lado, el agua va a otra cuenca."],["Naciente",300,110,"Donde empieza el río: nevados, bofedales y vertientes."],["Afluente",205,203,"Río que se une a otro más grande."],["Río principal",322,322,"Junta el agua de toda la cuenca."],["Zona donde vive la gente",555,335,"Usa el agua. Si la ensucia, afecta a los de más abajo."],["Desembocadura",335,392,"El río llega a otro río, a un lago o al mar."]]},
+imicroscopio:{t:"El microscopio compuesto",nota:"Dibujo simplificado. Cada modelo puede tener las piezas en otro lugar.",alto:500,formas:[
+ caja(0,0,700,500,"#eef4fb"),
+ camino("M200,440H500V475H200Z","#5c6480",LINEA),
+ camino("M430,440C520,360 520,190 410,130L390,165C460,215 460,340 385,440Z","#7d86a5",LINEA),
+ camino("M285,55L345,30L410,175L350,200Z","#8f99bb",LINEA),camino("M272,38L330,14L345,45L287,70Z","#39405a",LINEA),
+ camino("M335,195L425,160L435,185L345,220Z","#39405a",LINEA),
+ camino("M345,220L372,210L385,262L365,268Z","#c9a24b",LINEA),camino("M395,200L420,190L440,228L420,238Z","#c9a24b",LINEA),
+ caja(250,290,210,16,"#39405a",LINEA),caja(310,282,110,7,"#bfe0f2",LINEA),
+ circulo(480,300,24,"#39405a",LINEA),circulo(480,300,11,"#7d86a5",LINEA),
+ camino("M340,400H400L390,430H350Z","#ffe08a",LINEA),camino("M352,395L362,315H378L388,395Z","#fff3c4")],
+ puntos:[["Ocular",308,42,"Lente donde pones el ojo. Suele aumentar 10 veces."],["Objetivos",375,245,"Lentes de distinto aumento. Se cambian girando el revólver."],["Muestra",330,284,"Va sobre un portaobjetos, muy fina."],["Platina",270,310,"Mesita que sostiene la muestra."],["Tornillos de enfoque",480,300,"El grande acerca; el pequeño afina."],["Luz",370,415,"Atraviesa la muestra desde abajo."],["Brazo",462,215,"Se agarra de aquí para llevarlo, con la otra mano en la base."]]},
+ieclipses:{t:"Los dos eclipses",nota:"Sin escala: el Sol real es muchísimo más grande y está mucho más lejos. Arriba, eclipse solar. Abajo, eclipse lunar.",alto:460,formas:[
+ caja(0,0,700,460,"#17143a"),
+ camino("M0,228H700V232H0Z","#5a5670"),
+ circulo(70,115,60,"#ffc93d"),circulo(70,345,60,"#ffc93d"),
+ camino("M400,93L560,110V120L400,137Z","#000",{opacity:.75}),
+ circulo(400,115,22,"#b9b6c8",LINEA),circulo(590,115,48,"#3f86c6",LINEA),camino("M565,90Q585,75 600,95T580,120Z","#6fae5c"),
+ camino("M360,297L650,322V368L360,393Z","#000",{opacity:.75}),
+ circulo(360,345,48,"#3f86c6",LINEA),camino("M340,320Q362,308 375,328T352,352Z","#6fae5c"),circulo(590,345,20,"#b5523c",LINEA)],
+ puntos:[["Sol",70,115,"Da la luz en los dos casos."],["Luna, en eclipse solar",400,62,"Está en medio y tapa el Sol. Es luna nueva."],["Tierra, en eclipse solar",650,60,"Solo una zona pequeña queda en la sombra: allí se ve el eclipse."],["Tierra, en eclipse lunar",360,270,"Está en medio y su sombra alcanza a la Luna."],["Luna, en eclipse lunar",590,398,"Entra en la sombra y se ve rojiza. Es luna llena. Lo ve toda la mitad de la Tierra que está de noche."]]},
+ibrazo:{t:"Doblar el brazo",nota:"Dibujo simplificado. Al estirar el brazo ocurre lo contrario.",alto:430,formas:[
+ caja(0,0,700,430,"#fdf3ea"),
+ camino("M80,150C200,90 340,110 440,170L560,30L625,85L500,270C470,320 420,320 380,300C260,285 180,270 80,270Z","#f8dcc4",LINEA),
+ camino("M95,195C180,190 300,205 420,225","none",{stroke:"#4b4668","stroke-width":32,"stroke-linecap":"round"}),camino("M95,195C180,190 300,205 420,225","none",{stroke:"#f7f3e3","stroke-width":28,"stroke-linecap":"round"}),
+ camino("M440,228L575,75","none",{stroke:"#4b4668","stroke-width":22,"stroke-linecap":"round"}),camino("M440,228L575,75","none",{stroke:"#f7f3e3","stroke-width":18,"stroke-linecap":"round"}),camino("M462,240L595,92","none",{stroke:"#4b4668","stroke-width":18,"stroke-linecap":"round"}),camino("M462,240L595,92","none",{stroke:"#e9e2c8","stroke-width":14,"stroke-linecap":"round"}),
+ camino("M120,178C200,95 330,105 420,196L466,192L425,205C330,175 220,185 120,178Z","#d9695a",LINEA),
+ camino("M120,218C200,240 320,262 440,262L425,250C320,240 220,212 120,218Z","#e9a39a",LINEA)],
+ puntos:[["Bíceps",280,140,"Se contrae: se acorta, se engrosa y tira del antebrazo."],["Tríceps",270,250,"Se relaja y se alarga."],["Húmero",150,197,"Hueso del brazo."],["Tendón",445,170,"Une el músculo con el hueso."],["Codo",450,262,"Articulación: permite doblar."],["Radio y cúbito",560,110,"Los dos huesos del antebrazo."]]},
+iinvernadero:{t:"El efecto invernadero",nota:"Dibujo simplificado y sin escala.",alto:430,formas:[
+ caja(0,0,700,430,"#dcefff"),caja(0,0,700,70,"#17143a"),
+ caja(0,120,700,60,"#f4c9a0",{opacity:.8}),
+ circulo(70,55,42,"#ffc93d"),camino("M0,360Q350,300 700,360V430H0Z","#7fb65f",LINEA),
+ caja(560,300,60,48,"#8f8aa3",LINEA),caja(600,255,16,50,"#8f8aa3",LINEA),circulo(618,235,16,"#b9b6c8"),circulo(636,212,20,"#b9b6c8"),
+ ...flecha(105,90,230,318,"#e6a700"),...flecha(300,318,340,40,"#d9534f"),...flecha(400,318,430,185,"#d9534f"),...flecha(445,185,490,318,"#d9534f")],
+ puntos:[["Luz del Sol",165,200,"Atraviesa el aire y calienta el suelo."],["Calor que sale",322,250,"Una parte del calor del suelo vuelve al espacio."],["Gases de efecto invernadero",620,150,"Vapor de agua, dióxido de carbono y metano. Atrapan parte del calor."],["Calor que regresa",475,250,"Los gases lo devuelven hacia el suelo."],["Humo de combustibles",560,235,"Agrega gases y el abrigo se engrosa."]]}
+};
