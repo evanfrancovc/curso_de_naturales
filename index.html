@@ -23,7 +23,19 @@ h3{margin:0 0 6px}
 .ok{border-color:#2e9e5b;background:#eafaf0}.bad{border-color:#d9534f;background:#fdeeee}
 .preg{font-size:20px;font-weight:700;margin:0;overflow-wrap:anywhere}
 .tip{color:#6a6590;font-size:14px}
-.leccion p{line-height:1.6;margin:0 0 14px}
+.leccion p,.leccion li,.leccion dd{line-height:1.6}
+.leccion p{margin:0 0 14px}
+.leccion h2{margin:0 0 12px;font-size:20px}
+.leccion ul,.leccion ol{margin:8px 0 14px;padding-left:24px}.leccion li{margin-bottom:8px}
+.leccion .dibujo{margin-bottom:10px}
+dl{margin:0}dt{font-weight:700}dd{margin:0 0 10px}
+.ancha{overflow-x:auto;margin-bottom:14px}
+.ancha table{border-collapse:collapse;width:100%}
+.ancha td,.ancha th{border:1px solid #dad5f5;padding:8px;text-align:left;vertical-align:top}.ancha th{background:#f3f1ff}
+@media screen and (max-width:480px){.ancha td,.ancha th{padding:6px;font-size:14px;hyphens:auto}}
+.leccion .flujo{list-style:none;padding:0}
+.flujo li{border:2px solid #dad5f5;border-radius:10px;padding:8px 12px;background:#f3f1ff}
+.flujo li+li{margin-top:26px;position:relative}.flujo li+li::before{content:"↓";position:absolute;top:-29px;left:50%;font-weight:700;color:#5b45e0}
 summary{cursor:pointer;font-weight:700}
 .dibujo{display:block;width:100%;height:auto;border-radius:10px}
 .dibujo .punto{fill:#fff;stroke:#5b45e0;stroke-width:4}
@@ -51,6 +63,10 @@ summary{cursor:pointer;font-weight:700}
 .hoja .dibujo{max-height:105mm;border:.3mm solid #888;margin-bottom:4mm}
 .hoja .dibujo .punto{stroke:#000;stroke-width:2;r:18px}.hoja .dibujo text{font-size:22px}
 .hoja ul,.hoja ol{margin:0 0 4mm}
+.hoja dl{margin-bottom:3mm}.hoja dt,.hoja dd{display:inline;margin:0}.hoja dt::after{content:": "}.hoja dd::after{content:"";display:block}
+.hoja .ancha{overflow:visible;margin-bottom:4mm}.hoja .ancha td,.hoja .ancha th{height:auto;padding:1mm 2mm;border-color:#888;background:none}
+.hoja .flujo{list-style:none;padding:0}.hoja .flujo li{border:.3mm solid #888;background:none;padding:1.5mm 3mm}
+.hoja .flujo li+li{margin-top:5mm}.hoja .flujo li+li::before{top:-5.2mm;color:#000}
 .hoja table{width:100%;border-collapse:collapse}
 .hoja td,.hoja th{border:.3mm solid #888;padding:0 2mm;height:8mm;text-align:left}
 #vista{overflow-x:auto}#vista:empty{display:none}
@@ -67,6 +83,7 @@ a[href="/"]{display:inline-block;padding:12px 0}
 <script src="dibujos.js"></script>
 <script src="juegos.js"></script>
 <script src="lecturas.js"></script>
+<script src="material.js"></script>
 <script src="ejercicios.js"></script>
 <script src="/supabase.js"></script>
 <script src="/comun/v1/avance.js"></script>
@@ -199,7 +216,7 @@ function menu(){
   btn("📄 Hoja del experimento",hojaExperimento,"sec"),
   el("label",{htmlFor:"num",textContent:"Número de hoja (el mismo número repite las mismas preguntas)"}),num,
   ...lista("leccion","Lección",LECCIONES[sel.nivel].map(l=>[l.id,l.t])),
-  btn("📄 Imprimir la lección",()=>hojaTema(LECCIONES[sel.nivel].findIndex(l=>l.id===sel.leccion),numero()),"sec"),
+  btn("📄 Imprimir la lección (5 páginas)",()=>hojaTema(LECCIONES[sel.nivel].findIndex(l=>l.id===sel.leccion),numero()),"sec"),
   ...(OPCIONALES[sel.nivel].length?[el("h2",{textContent:"Lectura opcional"}),p("Cultura general. No es parte del curso ni de los exámenes.","tip"),...OPCIONALES[sel.nivel].map(l=>btn("🌐 "+l.t,()=>leerOpcional(l),"sec"))]:[]),
   el("details",{className:"card"},el("summary",{textContent:"ℹ️ De dónde salen los temas"}),
    el("ul",{},
@@ -207,13 +224,14 @@ function menu(){
     el("li",{},"Secundaria: plan oficial (RM 1040/2022), leído en Docentes App para ",enlace("https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/1/1","1.º")," y ",enlace("https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/2/1","2.º"),"."),
     el("li",{},"Lecciones marcadas como ampliación: ",enlace("https://educagob.educacionfpydeportes.gob.es/curriculo/curriculo-lomloe/menu-curriculos-basicos/ed-secundaria-obligatoria/materias/biologia-geologia/criterios-evaluacion-primer-tercer-curso.html","currículo oficial de España"),", Biología y Geología. No están en el plan boliviano que consultamos."),
     el("li",{},"Paraba barba azul: ",enlace("https://datazone.birdlife.org/species/factsheet/blue-throated-macaw-ara-glaucogularis/text","BirdLife"),".")),
-   p("Las lecciones, las preguntas, los dibujos y los juegos se hicieron para este curso. Si tu libro dice otra cosa, pregunta a tu profesora o profesor.","tip")));
+   p("Las lecciones, los ejemplos, las preguntas, los dibujos y los juegos se hicieron para este curso. Si tu libro dice otra cosa, pregunta a tu profesora o profesor.","tip")));
 }
 function leer(i){
  enMenu=false;const l=LECCIONES[sel.nivel][i];
  const h=el("h1",{textContent:l.t,tabIndex:-1});
  $("app").replaceChildren(btn("← Menú",menu,"sec"),h,p("De dónde sale: "+l.plan,"tip"),
-  el("div",{className:"card leccion"},...l.p.flatMap(([s,t])=>[el("h3",{textContent:s}),p(t)])),
+  p("🎯 Al terminar podrás: "+MATERIAL[l.id].meta[0].toLowerCase()+MATERIAL[l.id].meta.slice(1)),
+  el("div",{className:"card leccion"},...l.p.flatMap(([s,t])=>[el("h3",{textContent:s}),p(t)])),...aprender(l),
   btn(`▶️ Responder ${l.q.length} preguntas`,()=>jugar({tema:l.id,titulo:l.t,leccion:l,lote:()=>tandaTema(sel.nivel,i,semillaJuego())})));
  window.scrollTo(0,0);h.focus({preventScroll:true});
 }
@@ -260,6 +278,30 @@ function jugar(op){
  };
  paso();
 }
+// ----- Material para aprender (material.js) -----
+function tablaDe([titulo,cabeza,...filas]){
+ return[el("h3",{textContent:titulo}),el("div",{className:"ancha"},el("table",{},el("tr",{},...cabeza.map(x=>el("th",{textContent:x}))),...filas.map(f=>el("tr",{},...f.map(x=>el("td",{textContent:x}))))))];
+}
+const dibujoDe=m=>DIBUJOS.flat().find(d=>d.id===m.dib)||ILUSTRACIONES[m.dib];
+const esquema=m=>[...(m.tabla?tablaDe(m.tabla):[]),...(m.flujo?[el("h3",{textContent:m.flujo[0]}),el("ol",{className:"flujo"},...m.flujo.slice(1).map(x=>el("li",{textContent:x})))]:[])];
+const palabras=m=>el("dl",{},...m.pal.flatMap(([a,b])=>[el("dt",{textContent:a}),el("dd",{textContent:b})]));
+const razonar=m=>[el("strong",{textContent:m.raz[0]}),el("ol",{},...m.raz[1].map(x=>el("li",{textContent:x})))];
+const respuestaRazonada=m=>p("✅ "+m.raz[2]);
+const puntosDe=d=>el("ol",{className:"puntos"},...d.puntos.map(([a,,,b])=>el("li",{},el("strong",{textContent:a+". "}),b)));
+// Lo que se lee después del texto corto de la lección y antes de las preguntas.
+function aprender(l){
+ const m=MATERIAL[l.id],d=m.dib&&dibujoDe(m),tarjeta=(titulo,...x)=>el("section",{className:"card leccion"},el("h2",{textContent:titulo}),...x);
+ return[
+  tarjeta("🧠 Más a fondo",...m.mas.flatMap(([s,t])=>[el("h3",{textContent:s}),p(t)])),
+  ...(d?[tarjeta("🔎 "+d.t,dibujo(d).svg,p(d.nota,"tip"),puntosDe(d))]:[]),
+  ...(m.tabla||m.flujo?[tarjeta("📊 En un esquema",...esquema(m))]:[]),
+  tarjeta("🏡 Ejemplos de todos los días",el("ul",{},...m.ej.map(x=>el("li",{textContent:x})))),
+  tarjeta("🔑 Palabras clave",palabras(m)),
+  tarjeta("💭 Pensemos una pregunta juntos",...razonar(m),el("details",{},el("summary",{textContent:"Ver la respuesta"}),respuestaRazonada(m))),
+  tarjeta("⚠️ No te confundas",p(m.ojo)),
+  tarjeta("🌐 Para profundizar",p("Páginas gratis de otros sitios. Se abren aparte. Si tienes menos de 13 años, ábrelas con un adulto.","tip"),
+   el("ul",{},...m.mira.map(([t,href,adulto])=>el("li",{},Object.assign(enlace(href,t),{target:"_blank",rel:"noopener noreferrer"}),adulto?" · 👨 Léela con un adulto":""))))];
+}
 // ----- Hojas -----
 const datos=()=>el("div",{className:"cab"},el("span",{textContent:"Nombre: ______________________"}),el("span",{textContent:"Fecha: ______________"}));
 const renglones=n=>Array.from({length:n},()=>el("div",{className:"renglon"}));
@@ -288,10 +330,14 @@ function hojaExperimento(){
 }
 function hojaTema(i,n){
  const l=LECCIONES[sel.nivel][i],lote=tandaTema(sel.nivel,i,n),t=`Naturales · ${NIVELES[sel.nivel]} · ${l.t}${ampliacion(l)}`;
+ const m=MATERIAL[l.id],d=m.dib&&dibujoDe(m);
  mostrarHojas([
   [datos(),titulo(t),el("div",{className:"texto"},...l.p.flatMap(([s,x])=>[el("h3",{textContent:s}),p(x)])),el("strong",{textContent:"Explica con tus palabras lo más importante:"}),...renglones(4)],
+  [titulo(`Más a fondo · ${l.t}`),...m.mas.flatMap(([s,x])=>[el("h3",{textContent:s}),p(x)]),el("h3",{textContent:"Ejemplos de todos los días"}),el("ul",{},...m.ej.map(x=>el("li",{textContent:x}))),
+   el("h3",{textContent:"Palabras clave"}),palabras(m),el("h3",{textContent:"No te confundas"}),p(m.ojo)],
+  [titulo(`Mira y piensa · ${l.t}`),...(d?[el("h3",{textContent:d.t}),dibujo(d).svg,p(d.nota),puntosDe(d)]:[]),...esquema(m),el("h3",{textContent:"Pensemos una pregunta juntos"}),...razonar(m),el("strong",{textContent:"Mi respuesta:"}),...renglones(2)],
   [titulo(`Preguntas · ${l.t} · Hoja ${n}`),el("ul",{className:"lista preguntas"},...lote.map(preguntaHoja))],
-  [titulo(`Respuestas · ${l.t} · Hoja ${n}`),el("ul",{className:"lista"},...lote.map(respuestaHoja)),p("La explicación con tus palabras es libre: léela con un adulto.")]]);
+  [titulo(`Respuestas · ${l.t} · Hoja ${n}`),el("ul",{className:"lista"},...lote.map(respuestaHoja)),el("strong",{textContent:"Pregunta que pensamos juntos"}),respuestaRazonada(m),p("La explicación con tus palabras es libre: léela con un adulto.")]]);
 }
 $("app").replaceChildren(p("Cargando…"));
 Cuenta.iniciar(()=>{if(enMenu)menu()});
