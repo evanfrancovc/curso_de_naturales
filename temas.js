@@ -1,5 +1,5 @@
 // Lecciones escritas para este curso (no copiadas de libros). Un arreglo por nivel (5.º, 6.º, 1.º y 2.º).
-// id: nombre para guardar el récord y el repaso (no lo cambies). plan: dónde aparece en los textos oficiales.
+// id: nombre para guardar el récord y el repaso (no lo cambies). plan: de dónde sale; "Ampliación" es un tema de otro país.
 // p: [subtítulo, texto]. q: [pregunta, correcta, [falsas], explicación]. La página mezcla las opciones.
 // Agrega las preguntas nuevas al final de cada lista: el repaso las recuerda por su posición.
 const LECCIONES=[
@@ -81,7 +81,72 @@ const LECCIONES=[
  ["¿Por qué brilla la Luna?","Refleja la luz del Sol",["Tiene fuego en su interior","Refleja las luces de las ciudades"],"No tiene luz propia."],
  ["¿Por qué hay estaciones?","Porque la Tierra está inclinada",["Porque la Luna tapa al Sol","Porque el Sol se apaga un poco"],"Durante la traslación, cada mitad de la Tierra recibe más o menos luz."],
  ["Toda la cara de la Luna se ve iluminada. ¿Qué fase es?","Luna llena",["Luna nueva","Cuarto menguante"],"En luna nueva casi no la vemos. En los cuartos vemos la mitad."],
- ["¿Por qué el Sol se ve más grande que las otras estrellas?","Porque está mucho más cerca",["Porque es la estrella más grande","Porque es la única con luz propia"],"Hay estrellas mucho más grandes, pero están lejísimos."]]}
+ ["¿Por qué el Sol se ve más grande que las otras estrellas?","Porque está mucho más cerca",["Porque es la estrella más grande","Porque es la única con luz propia"],"Hay estrellas mucho más grandes, pero están lejísimos."]]},
+{id:"saneamiento",t:"Erosión, agua segura y saneamiento",plan:"5.º de primaria · primer trimestre",p:[
+ ["Cuando el suelo se va","La erosión es el desgaste del suelo. El agua, el viento y el hielo la causan de forma natural. Las personas la aceleran cuando talan, queman o dejan que muchos animales pasten en el mismo lugar. Sin suelo fértil crecen menos plantas y los animales pierden alimento."],
+ ["¿Qué es el saneamiento básico?","Son los servicios que mantienen sano el lugar donde vivimos: agua segura, baños, alcantarillado o pozos bien hechos, y recojo de la basura. Cuando faltan, aumentan enfermedades como la diarrea."],
+ ["Agua transparente no siempre es agua segura","El agua puede verse limpia y tener microbios. Para beberla se puede hervir: cuando salgan burbujas grandes, se deja un minuto, o tres minutos en lugares muy altos, como el Altiplano. Después se guarda en un recipiente limpio y tapado. Siempre con ayuda de un adulto."],
+ ["Lo que tú puedes hacer","Lávate las manos con jabón durante unos 20 segundos antes de comer y después de ir al baño. Tapa la basura, no dejes agua estancada y cuida el agua: es un derecho de todos."]],
+ q:[
+ ["¿Qué acelera la erosión?","Quemar y talar la vegetación",["Plantar árboles en las laderas","Cubrir el suelo con hojas secas"],"Sin plantas, el agua y el viento se llevan la tierra."],
+ ["¿Cuál es parte del saneamiento básico?","El recojo de la basura",["Una cancha de fútbol","El alumbrado de la plaza"],"También el agua segura, los baños y el alcantarillado."],
+ ["El agua de un arroyo se ve transparente. ¿Se puede beber sin tratar?","No, puede tener microbios",["Sí, porque no tiene color","Sí, si está fría"],"Los microbios no se ven a simple vista."],
+ ["¿Por qué se recomienda hervir más tiempo en el Altiplano?","Porque allí el agua hierve a menor temperatura",["Porque allí el agua es más pesada","Porque allí no hay microbios"],"A mayor altura hay menos presión del aire."],
+ ["¿Cuándo es más importante lavarse las manos?","Antes de comer y después de ir al baño",["Solo cuando se ven sucias","Solo por la noche"],"Así los microbios no pasan a la boca."],
+ ["¿Qué puede pasar si una comunidad no tiene baños ni agua segura?","Habrá más enfermedades como la diarrea",["Lloverá menos en esa zona","El suelo tendrá más minerales"],"Los microbios llegan con más facilidad al agua y a la comida."],
+ ["Ya hirvieron el agua. ¿Cómo conviene guardarla?","En un recipiente limpio y tapado",["En un balde abierto en el patio","En la olla destapada varios días"],"Si queda destapada, puede contaminarse otra vez."]]},
+{id:"emergencias",t:"Emergencias: qué hacer",plan:"5.º de primaria · primer trimestre",p:[
+ ["Prepararse antes","Las emergencias más comunes son incendios, inundaciones, sismos y deslizamientos. Con tu familia y tu escuela, dibuja un mapa de riesgos, marca las salidas y elige un punto de encuentro."],
+ ["Durante","En un sismo, agáchate, cúbrete debajo de una mesa firme y agárrate hasta que pare; aléjate de las ventanas. En un incendio, sal agachado, no uses el ascensor y no vuelvas por tus cosas. En una inundación, sube a un lugar alto y no cruces agua que corre."],
+ ["Pedir ayuda","En Bolivia, la Policía atiende en el 110 y los Bomberos en el 119. Los números de ambulancia cambian según la ciudad: averigua el tuyo y anótalo. Di qué pasó, dónde estás y cuántas personas necesitan ayuda. No cuelgues hasta que te lo indiquen."],
+ ["Primeros auxilios sencillos","Primero avisa a un adulto. En una quemadura pequeña, deja correr agua fresca unos 10 minutos; no pongas pasta dental, aceite ni hielo. Si una herida sangra, se presiona con una tela limpia. A una persona con un golpe fuerte en la cabeza o la espalda no se la mueve, salvo que haya peligro."]],
+ q:[
+ ["Empieza un sismo y estás en el aula. ¿Qué haces primero?","Agacharme, cubrirme y agarrarme",["Correr hacia la ventana","Bajar por el ascensor"],"Muchos golpes ocurren al correr o por vidrios que caen."],
+ ["Te quemaste un poco un dedo. ¿Qué ayuda?","Agua fresca unos 10 minutos",["Pasta dental sobre la quemadura","Hielo directo sobre la piel"],"La pasta, el aceite y el hielo pueden empeorarla."],
+ ["Hay humo en el pasillo. ¿Cómo sales?","Agachado, cerca del piso",["De pie y muy despacio","Por el ascensor"],"El humo caliente sube: cerca del piso se respira mejor."],
+ ["¿Qué debes decir al llamar a emergencias?","Qué pasó, dónde y cuántos necesitan ayuda",["Solo tu nombre, y colgar rápido","Tu contraseña y tu edad"],"Con eso saben a dónde ir y qué llevar."],
+ ["Un camino está cubierto por agua que corre. ¿Qué haces?","No cruzo y busco un lugar alto",["Cruzo rápido si no parece profundo","Cruzo tomado de una rama"],"La corriente puede arrastrar incluso a un adulto."],
+ ["Saliste del edificio y olvidaste tu celular adentro. ¿Qué haces?","Me quedo en el punto de encuentro",["Vuelvo solo un momento","Mando a un amigo a buscarlo"],"Nada vale más que tu vida."],
+ ["¿Para qué sirve un mapa de riesgos?","Para saber dónde hay peligro y por dónde salir",["Para predecir el día de un sismo","Para que no llueva tanto"],"Nadie puede predecir el día exacto de un sismo, pero sí prepararse."]]},
+{id:"reproductor",t:"El sistema reproductor",plan:"5.º de primaria · segundo trimestre",p:[
+ ["Dar vida","El sistema reproductor permite que las personas adultas puedan tener hijos. Se empieza a preparar en la pubertad. Hablar de él con sus nombres correctos es tan normal como hablar del corazón."],
+ ["En las mujeres","Tiene dos ovarios, que guardan los óvulos; dos trompas, que los llevan al útero; el útero, donde crece el bebé; y la vagina, que comunica el útero con el exterior. Las partes de afuera se llaman vulva."],
+ ["En los hombres","Tiene dos testículos, que producen los espermatozoides; unos conductos que los transportan; y el pene. Un bebé empieza a formarse cuando un espermatozoide se une a un óvulo. Luego crece dentro del útero unos nueve meses."],
+ ["Cuidado y dignidad","Lava tu cuerpo todos los días con agua. La menstruación es sana: quien la tiene necesita agua, baño, toallas higiénicas y respeto, nunca burlas. Tus partes íntimas son privadas. Si alguien las toca o te pide un secreto sobre ellas, no es tu culpa: cuéntalo a un adulto de confianza."]],
+ q:[
+ ["¿Dónde crece el bebé antes de nacer?","En el útero",["En el estómago","En los ovarios"],"El estómago es del sistema digestivo."],
+ ["¿Qué guardan los ovarios?","Los óvulos",["Los espermatozoides","La orina"],"Los espermatozoides se producen en los testículos."],
+ ["¿Qué órganos producen los espermatozoides?","Los testículos",["Los riñones","Los pulmones"],"Empiezan a hacerlo en la pubertad."],
+ ["Una compañera tiene la menstruación. ¿Qué es lo correcto?","Tratarla con respeto y ayudar si lo pide",["Hacer bromas para que se ría","Alejarse porque se contagia"],"Es un proceso sano. No es una enfermedad."],
+ ["¿Cuánto tiempo crece un bebé en el útero?","Unos nueve meses",["Unas dos semanas","Unos dos años"],"Son cerca de 40 semanas."],
+ ["¿Por qué conviene usar los nombres correctos de las partes del cuerpo?","Porque ayuda a cuidarse y a pedir ayuda",["Porque es obligatorio en los deportes","Porque así se crece más rápido"],"Así un adulto o un médico entiende bien lo que pasa."],
+ ["Alguien te pide guardar un secreto sobre tus partes íntimas. ¿Qué haces?","Lo cuento a un adulto de confianza",["Guardo el secreto","Espero a ser mayor para decirlo"],"No es tu culpa y mereces ayuda. Si el primer adulto no te escucha, busca otro."]]},
+{id:"medicina",t:"Medicina natural y convencional",plan:"5.º de primaria · segundo trimestre",p:[
+ ["Dos formas de curar","La medicina natural o tradicional usa plantas y saberes que las familias y los pueblos se transmiten. La medicina convencional es la de los hospitales: usa estudios, medicamentos, vacunas y cirugías que se prueban con experimentos."],
+ ["Plantas conocidas","En Bolivia se usan el mate de manzanilla para el malestar del estómago y el eucalipto cuando hay resfrío. En los Andes, el mate de coca es una costumbre para el malestar de altura. Algunas medicinas modernas nacieron de plantas: la quinina, contra la malaria, viene de la corteza de la quina, un árbol de los Andes."],
+ ["Natural no significa sin riesgo","Toda sustancia puede tener efectos no deseados, llamados efectos colaterales o secundarios. Algunas plantas son tóxicas, causan alergia o cambian el efecto de un medicamento. La cantidad también importa."],
+ ["Reglas de seguridad","No tomes ni des remedios por tu cuenta. Lee la fecha de vencimiento, sigue la dosis y avisa al personal de salud qué plantas usas. Una fiebre alta, una dificultad para respirar o un dolor fuerte se atienden en un centro de salud."]],
+ q:[
+ ["¿Qué es un efecto secundario?","Un efecto no deseado de un remedio",["La segunda dosis de un remedio","El sabor de un jarabe"],"Lo pueden causar los medicamentos y también las plantas."],
+ ["¿De dónde viene la quinina?","De la corteza de un árbol",["De un mineral del salar","De la leche de llama"],"La quina es un árbol de los Andes."],
+ ["Tu amigo dice: \"Es natural, así que no hace daño\". ¿Qué respondes?","Algunas plantas son tóxicas",["Tienes razón, siempre es seguro","Solo hacen daño los remedios caros"],"Que algo sea natural no garantiza que sea seguro."],
+ ["Tu hermano tiene dificultad para respirar. ¿Qué conviene?","Ir a un centro de salud enseguida",["Esperar varios días con mates","Darle el jarabe de otra persona"],"Es una señal de alarma."],
+ ["¿Cómo se sabe si un medicamento moderno funciona?","Se prueba con estudios antes de venderlo",["Se elige por el color de la caja","Se pregunta quién lo vende más barato"],"Los estudios comparan qué pasa con el remedio y sin él."],
+ ["Un jarabe venció hace un año. ¿Qué se hace?","No se usa",["Se toma el doble","Se mezcla con mate"],"Puede no servir o hacer daño."],
+ ["¿Por qué hay que avisar al médico si tomas una planta medicinal?","Porque puede cambiar el efecto del medicamento",["Porque el médico debe comprarla","Porque está prohibido usar plantas"],"A veces dos sustancias juntas actúan distinto."]]},
+{id:"extincion",t:"Animales y plantas en peligro",plan:"5.º de primaria · tercer trimestre",p:[
+ ["¿Qué es la extinción?","Una especie se extingue cuando muere su último individuo. Es para siempre. Algunas especies son endémicas: viven solo en un lugar, y si ese lugar se destruye, desaparecen."],
+ ["En Bolivia","La paraba frente roja vive solo en valles secos de Bolivia. La rana gigante del Titicaca vive en ese lago y sus alrededores, y sufre por la contaminación y la captura. El oso jucumari, el único oso de Sudamérica, pierde los bosques de montaña donde vive."],
+ ["¿Por qué ocurre?","Las causas principales son la destrucción del hábitat, la caza, la venta ilegal de animales, la contaminación, el cambio del clima y las especies traídas de otros lugares, que compiten con las nativas."],
+ ["Se puede ayudar","La vicuña casi desaparece por la caza de su lana. Con leyes, parques y comunidades que la cuidan y la esquilan viva, volvió a aumentar. Tú puedes ayudar: no compres animales silvestres ni objetos hechos con ellos, y avisa si ves que los venden."]],
+ q:[
+ ["¿Qué significa que una especie es endémica?","Que vive solo en un lugar",["Que vive en todo el mundo","Que transmite enfermedades"],"La paraba frente roja es endémica de Bolivia."],
+ ["¿Cuál es el único oso de Sudamérica?","El jucumari",["El oso polar","El oso pardo"],"También lo llaman oso de anteojos u oso andino."],
+ ["¿Qué permitió que la vicuña se recuperara?","Las leyes y el cuidado de las comunidades",["Llevarla a vivir a los llanos","Criarla solo en zoológicos"],"Hoy se la esquila viva y se la suelta."],
+ ["Te ofrecen un loro silvestre en la calle. ¿Qué haces?","No lo compro y aviso a un adulto",["Lo compro para salvarlo","Lo compro si está barato"],"Comprar anima a capturar más animales."],
+ ["¿Cuál es una causa de extinción?","La destrucción del hábitat",["La creación de parques","La lluvia de cada verano"],"Sin hogar ni alimento, una especie no puede vivir."],
+ ["¿Se puede recuperar una especie que ya se extinguió?","No, se pierde para siempre",["Sí, vuelve con las lluvias","Sí, si se planta un bosque"],"Por eso se actúa antes, cuando todavía quedan individuos."],
+ ["¿Dónde vive la rana gigante del Titicaca?","En el lago y sus alrededores",["En los ríos del Chaco","En los salares"],"Por eso la contaminación del lago la amenaza tanto."]]}
 ],
 [
 {id:"pubertad",t:"Pubertad y hormonas",plan:"6.º de primaria · primer trimestre",p:[
@@ -161,7 +226,85 @@ const LECCIONES=[
  ["¿Por qué en el Altiplano hay que protegerse más del sol?","Porque hay menos aire que filtre los rayos",["Porque el Sol está pegado al suelo","Porque allí no existe la atmósfera"],"A mayor altura llegan más rayos ultravioleta."],
  ["¿Cuál es el planeta más cercano al Sol?","Mercurio",["Venus","Marte"],"Después siguen Venus, Tierra y Marte."],
  ["¿Cuál es un planeta gigante?","Júpiter",["Mercurio","Marte"],"Es el más grande del sistema solar."],
- ["¿Qué es Plutón?","Un planeta enano",["Una estrella","Una luna de la Tierra"],"Desde 2006 los astrónomos lo clasifican así."]]}
+ ["¿Qué es Plutón?","Un planeta enano",["Una estrella","Una luna de la Tierra"],"Desde 2006 los astrónomos lo clasifican así."]]},
+{id:"nutrientes",t:"Los nutrientes de los alimentos",plan:"6.º de primaria · primer trimestre",p:[
+ ["Alimento y nutriente","Un alimento es lo que comes, como el pan. Un nutriente es la sustancia que tu cuerpo aprovecha de él. Casi todos los alimentos tienen varios nutrientes."],
+ ["Los que dan energía y construyen","Los carbohidratos dan energía: están en la papa, el arroz, el maíz y el pan. Las grasas guardan energía y ayudan a absorber algunas vitaminas: están en el maní, la palta y los aceites. Las proteínas construyen músculos y reparan tejidos: están en el huevo, la carne, la leche, el tarwi y los frijoles."],
+ ["Los que regulan","Las vitaminas y los minerales se necesitan en cantidades pequeñas. La vitamina C está en la naranja; la vitamina A, en la zanahoria; el calcio, en la leche; y el hierro, en las carnes y las lentejas. El agua no da energía, pero sin ella nada funciona."],
+ ["Comer según tu cultura","En cada región hay buenas mezclas. La quinua, las legumbres con arroz, el pescado de río o el charque con mote pueden formar platos completos si se agregan verduras y frutas. Revisa las etiquetas: muchos productos envasados tienen demasiada azúcar, sal o grasa."]],
+ q:[
+ ["¿Qué nutriente da energía y abunda en la papa?","Los carbohidratos",["El calcio","La vitamina C"],"También abundan en el arroz, el maíz y el pan."],
+ ["¿Para qué sirven sobre todo las proteínas?","Para construir y reparar tejidos",["Para dar color a la comida","Para limpiar los dientes"],"Están en huevos, legumbres, carne y leche."],
+ ["¿Cuál es una buena fuente de hierro?","Las lentejas",["El azúcar","La gelatina"],"También las carnes. La vitamina C ayuda a absorberlo."],
+ ["¿Qué diferencia hay entre alimento y nutriente?","El nutriente es la sustancia que el cuerpo aprovecha",["El nutriente es un alimento más caro","Son exactamente lo mismo"],"Un solo alimento puede tener muchos nutrientes."],
+ ["¿Qué nutriente necesitas en pequeña cantidad, pero es indispensable?","Las vitaminas",["Los carbohidratos","Las proteínas"],"También los minerales, como el calcio y el hierro."],
+ ["Tu plato tiene arroz, papa y fideos. ¿Qué cambio lo mejora más?","Cambiar los fideos por huevo y ensalada",["Agregar pan","Agregar una gaseosa"],"Ya tiene mucha energía; faltan proteínas, vitaminas y minerales."],
+ ["¿El agua da energía?","No, pero es indispensable",["Sí, más que el pan","Sí, si está tibia"],"Transporta sustancias y ayuda a regular la temperatura."]]},
+{id:"drogas",t:"Las drogas y sus efectos",plan:"6.º de primaria · primer trimestre",p:[
+ ["¿Qué es una droga?","Es una sustancia que cambia cómo funciona el cuerpo o el cerebro. Los medicamentos también lo hacen, pero ayudan si los indica el personal de salud. Aquí hablamos de las que se usan sin control y dañan."],
+ ["Legales no significa inofensivas","El alcohol y el tabaco se venden a adultos, pero causan muchas enfermedades. Los cigarrillos electrónicos suelen tener nicotina, que crea adicción. Otras drogas son ilegales. También es peligroso inhalar pegamentos o solventes: puede causar la muerte incluso la primera vez."],
+ ["Qué hacen","Pueden afectar la memoria, el corazón, los pulmones y el ánimo. El cerebro madura hasta cerca de los 25 años, así que en la niñez y la adolescencia el daño y el riesgo de adicción son mayores. La adicción es una enfermedad: la persona siente que no puede dejar de consumir, y necesita tratamiento, no burlas."],
+ ["Decir no y pedir ayuda","Puedes decir \"no, gracias\", cambiar de tema o irte. Un buen amigo respeta tu decisión. Si alguien de tu familia consume, no es tu culpa ni te toca solucionarlo solo: habla con un adulto de confianza."]],
+ q:[
+ ["El alcohol es legal para los adultos. ¿Significa que no hace daño?","No, causa muchas enfermedades",["Sí, por eso se vende","Sí, si se toma con comida"],"Que algo sea legal no significa que sea inofensivo."],
+ ["¿Qué sustancia de los cigarrillos crea adicción?","La nicotina",["El calcio","La clorofila"],"También la tienen muchos cigarrillos electrónicos."],
+ ["¿Por qué el riesgo es mayor en la adolescencia?","Porque el cerebro todavía está madurando",["Porque los huesos ya no crecen","Porque el corazón es más grande"],"Madura hasta cerca de los 25 años."],
+ ["Un amigo insiste en que fumes. ¿Qué respuesta te cuida mejor?","No, gracias, y me alejo",["Acepto una sola vez","Digo que sí para no quedar mal"],"No tienes que dar explicaciones."],
+ ["¿Qué es la adicción?","Una enfermedad que necesita tratamiento",["Un premio del cerebro","Un hábito que se quita solo en un día"],"La persona necesita apoyo y atención profesional."],
+ ["¿Es peligroso inhalar pegamento?","Sí, incluso la primera vez",["No, porque se vende en librerías","Solo después de muchos años"],"Puede detener el corazón o la respiración."],
+ ["Un familiar bebe demasiado y eso te preocupa. ¿Qué puedes hacer?","Hablar con un adulto de confianza",["Pensar que es tu culpa","Resolverlo sin contarle a nadie"],"No es tu responsabilidad ni tu culpa."]]},
+{id:"cuenca",t:"Las cuencas de Bolivia",plan:"6.º de primaria · segundo trimestre",p:[
+ ["¿Qué es una cuenca?","Es todo el terreno donde el agua de lluvia baja hacia un mismo río o lago. Las cumbres separan una cuenca de otra. Vivas donde vivas, estás dentro de una cuenca."],
+ ["Tres grandes cuencas","La cuenca amazónica es la más grande de Bolivia: cubre cerca de dos tercios del país. Allí están los ríos Beni, Mamoré e Iténez. La cuenca del Plata está en el sur y el sureste, con los ríos Pilcomayo, Bermejo y Paraguay. La cuenca endorreica o cerrada está en el Altiplano: su agua no llega al mar. Incluye el lago Titicaca, el río Desaguadero, el lago Poopó y los salares."],
+ ["Partes de una cuenca","En la parte alta nace el agua. En la media corre con fuerza y forma valles. En la baja el terreno es plano, el río va lento y puede inundar."],
+ ["Todo se conecta","Los bosques y bofedales de arriba guardan agua y la sueltan poco a poco. Si arriba se tala o se contamina, abajo llega agua sucia, hay más inundaciones o falta agua. El lago Poopó se secó casi por completo en 2015 por la sequía, el calor y el uso de sus aguas."]],
+ q:[
+ ["¿Qué es una cuenca?","El terreno cuya agua baja al mismo río o lago",["Un pozo hecho para sacar agua","Una represa muy grande"],"Las cumbres separan una cuenca de otra."],
+ ["¿Cuál es la cuenca más grande de Bolivia?","La amazónica",["La del Plata","La endorreica"],"Cubre cerca de dos tercios del país."],
+ ["¿Qué tiene de especial la cuenca endorreica?","Su agua no llega al mar",["Su agua es siempre dulce","Está en la selva"],"El agua queda en lagos y salares, y se evapora."],
+ ["¿A qué cuenca pertenece el río Pilcomayo?","A la del Plata",["A la amazónica","A la endorreica"],"Nace en los Andes y va hacia el sureste."],
+ ["¿Dónde nace normalmente el agua de un río?","En la parte alta de la cuenca",["En la parte baja","En la desembocadura"],"Baja desde montañas, nevados y bofedales."],
+ ["Se tala el bosque de la parte alta. ¿Qué puede pasar abajo?","Más inundaciones y agua con barro",["Más peces y agua más limpia","Nada, porque está lejos"],"El bosque frenaba el agua y sujetaba el suelo."],
+ ["¿En qué cuenca está el lago Titicaca?","En la endorreica",["En la amazónica","En la del Plata"],"Desagua por el río Desaguadero hacia el lago Poopó."]]},
+{id:"biodiversidad",t:"La biodiversidad del Abya Yala",plan:"6.º de primaria · segundo trimestre",p:[
+ ["Variedad de vida","La biodiversidad es la variedad de seres vivos, de sus genes y de los ecosistemas donde viven. Abya Yala es un nombre que muchos pueblos indígenas dan a América."],
+ ["Un continente riquísimo","América tiene la selva amazónica, la selva tropical más grande del mundo, además de desiertos, montañas, sabanas y costas. Bolivia, Perú, Ecuador, Colombia, Venezuela, Brasil y México están entre los países con más especies. En las aves, Bolivia supera las 1.400 especies."],
+ ["Plantas que alimentan al mundo","Los pueblos de América cultivaron y mejoraron la papa, el maíz, el tomate, el cacao, la quinua y el maní. En los Andes existen miles de variedades de papa. Esa variedad protege: si una enfermedad ataca a una, otras resisten."],
+ ["Para qué nos sirve","De la biodiversidad vienen alimentos, medicinas, madera, agua limpia y polinización. También tiene valor por sí misma. Se cuida con áreas protegidas, semillas propias y el respeto a los pueblos que viven en los bosques."]],
+ q:[
+ ["¿Qué incluye la biodiversidad?","Seres vivos, sus genes y los ecosistemas",["Solo los animales grandes","Las montañas y las piedras"],"Es la variedad de vida en todos sus niveles."],
+ ["¿Cuál es la selva tropical más grande del mundo?","La Amazonía",["El Chaco","La Chiquitania"],"Bolivia tiene una parte de ella."],
+ ["¿Cuál de estos alimentos nació en América?","La papa",["El trigo","El arroz común"],"El trigo viene del Cercano Oriente y el arroz común, de Asia."],
+ ["¿Por qué conviene tener muchas variedades de papa?","Porque si una se enferma, otras resisten",["Porque todas saben igual","Porque así no necesitan agua"],"La variedad es como un seguro."],
+ ["¿Cuántas especies de aves se han registrado en Bolivia?","Más de 1.400",["Unas 14","Unas 140"],"Es uno de los países con más aves del mundo."],
+ ["Las abejas y los picaflores llevan polen de una flor a otra. ¿Qué servicio nos dan?","La polinización",["La erosión","La condensación"],"Sin ella muchas plantas no darían frutos."],
+ ["¿Qué ayuda a cuidar la biodiversidad?","Crear y respetar áreas protegidas",["Sembrar una sola planta en todo el campo","Vender animales silvestres"],"También cuidar las semillas propias."]]},
+{id:"aguasistemas",t:"De dónde viene el agua de casa",plan:"6.º de primaria · segundo trimestre",p:[
+ ["El sistema convencional","El agua se toma de un río, una represa o un pozo. En la planta potabilizadora se le quitan la suciedad y los microbios. Después va a un tanque y llega por tuberías a las casas."],
+ ["Limpiarla paso a paso","Primero se agrega una sustancia que junta la suciedad en grumos: es la coagulación. Los grumos se hunden: es la sedimentación. Luego el agua pasa por arena: es la filtración. Al final se agrega cloro: es la desinfección."],
+ ["Sistemas alternativos","Donde no llegan las tuberías se puede cosechar lluvia desde el techo, usar bombas manuales, captar neblina con mallas o hacer qutañas, que son lagunas pequeñas para juntar lluvia en el Altiplano. Esa agua también debe tratarse antes de beberla."],
+ ["El agua usada","El agua del baño y la cocina debe ir a una planta de tratamiento o a un pozo séptico, no al río. El agua de lavar verduras puede servir para regar. Un grifo que gotea puede perder muchos litros al día."]],
+ q:[
+ ["¿Qué hace la sedimentación?","Deja que los grumos se hundan",["Mata microbios con cloro","Lleva el agua a las casas"],"Ocurre después de la coagulación."],
+ ["¿Para qué se agrega cloro al final?","Para eliminar microbios",["Para darle color","Para quitarle la arena"],"Es la desinfección."],
+ ["¿Cuál es un sistema alternativo?","Cosechar lluvia desde el techo",["Una red de tuberías de la ciudad","Comprar agua embotellada cada día"],"Es útil donde no llega la red."],
+ ["¿Qué es una qutaña?","Una laguna pequeña para juntar lluvia",["Un filtro de arena","Una tubería de barro"],"Se usa en el Altiplano para los animales y el riego."],
+ ["¿El agua de lluvia guardada se bebe directamente?","No, primero se trata",["Sí, porque viene del cielo","Sí, si pasó un día en el tanque"],"Puede arrastrar polvo, excrementos de aves y microbios."],
+ ["¿A dónde debe ir el agua usada del baño?","A una planta de tratamiento o pozo séptico",["Al río más cercano","Al huerto de verduras"],"Así no contamina el agua de otros."],
+ ["¿Cuál es el orden correcto para limpiar el agua?","Coagular, sedimentar, filtrar, desinfectar",["Desinfectar, coagular, filtrar, sedimentar","Filtrar, desinfectar, sedimentar, coagular"],"El cloro va al final, cuando el agua ya está clara."]]},
+{id:"semillas",t:"Cómo se reproducen las plantas",plan:"6.º de primaria · tercer trimestre",p:[
+ ["La flor","Muchas plantas se reproducen con flores. Los estambres producen el polen. El pistilo tiene abajo el ovario, con los óvulos. Los pétalos atraen a los insectos y los sépalos protegen el capullo."],
+ ["De la flor al fruto","En la polinización, el viento o un animal lleva el polen hasta el pistilo. En la fecundación, el polen se une al óvulo. El óvulo se vuelve semilla y el ovario se vuelve fruto. Con agua, aire y la temperatura adecuada, la semilla germina."],
+ ["Sin semillas","Algunas plantas también nacen de una parte de otra: la papa, de sus tubérculos; la frutilla, de tallos que corren por el suelo; y el plátano, de brotes. La planta hija es casi idéntica a la madre. Esto es reproducción asexual."],
+ ["Semillas y agricultura","Una semilla certificada pasó controles: se sabe su variedad, está sana y germina bien. La agricultura orgánica no usa plaguicidas ni fertilizantes químicos sintéticos: usa abono natural, rotación de cultivos e insectos que comen plagas."]],
+ q:[
+ ["¿Qué parte de la flor produce el polen?","Los estambres",["Los pétalos","Los sépalos"],"Los pétalos atraen insectos y los sépalos protegen."],
+ ["Después de la fecundación, ¿en qué se convierte el ovario de la flor?","En fruto",["En raíz","En hoja"],"Y los óvulos se convierten en semillas."],
+ ["¿Qué es la polinización?","Llevar el polen hasta el pistilo",["Regar la planta con abono","La salida de la raíz de la semilla"],"La hacen el viento, los insectos, las aves y los murciélagos."],
+ ["Plantas un trozo de papa con brotes. ¿Qué reproducción es?","Asexual",["Sexual","Por polen"],"La planta nueva viene de una parte de otra."],
+ ["¿Qué necesita una semilla para germinar?","Agua, aire y temperatura adecuada",["Oscuridad total y frío","Abono químico y viento"],"La mayoría no necesita tierra para empezar a brotar."],
+ ["¿Qué garantiza una semilla certificada?","Que pasó controles de calidad",["Que no necesita agua","Que dará frutos gigantes"],"Se conoce su variedad y germina bien."],
+ ["¿Qué hace un agricultor orgánico contra una plaga?","Usa insectos que se la comen",["Fumiga con un plaguicida sintético","Quema el campo cada año"],"También rota los cultivos."]]}
 ],
 [
 {id:"universo",t:"El universo y cómo lo estudiamos",plan:"1.º de secundaria · primer trimestre",p:[
@@ -254,7 +397,59 @@ const LECCIONES=[
  ["Una chica de 12 años tiene ciclos irregulares desde hace unos meses. ¿Qué es lo más probable?","Que sea normal al principio",["Que esté muy enferma","Que haya comido algo malo"],"Los primeros años el ciclo suele variar. Si hay dudas o mucho dolor, se consulta."],
  ["¿Qué es \"los hombres no lloran\"?","Un estereotipo",["Una ley de la biología","Un efecto de las hormonas"],"Llorar es una respuesta humana, de cualquier persona."],
  ["Alguien te presiona para que le envíes una foto íntima. ¿Qué conviene hacer?","No enviarla y contarlo a un adulto de confianza",["Enviarla para que deje de insistir","Borrar todo y no decirle a nadie"],"Quien presiona es responsable, no tú. Guardar los mensajes puede servir como prueba."],
- ["¿Cuál es una señal de una amistad saludable?","Puedes decir que no sin miedo",["Revisa tu celular todos los días","Te prohíbe tener otros amigos"],"Controlar no es una muestra de cariño."]]}
+ ["¿Cuál es una señal de una amistad saludable?","Puedes decir que no sin miedo",["Revisa tu celular todos los días","Te prohíbe tener otros amigos"],"Controlar no es una muestra de cariño."]]},
+{id:"laboratorio",t:"El laboratorio y el microscopio",plan:"1.º de secundaria · primer trimestre",p:[
+ ["Seguridad primero","En un laboratorio se usa mandil, lentes y cabello recogido. No se come, no se corre y no se huele ni se prueba nada. Antes de empezar se leen las instrucciones y se ubican la salida, el extintor y el botiquín. Si algo se rompe o se derrama, se avisa."],
+ ["Materiales comunes","El vaso de precipitados sirve para mezclar. La probeta mide volúmenes. El tubo de ensayo guarda muestras pequeñas. La pipeta pasa líquidos gota a gota. La lupa es un microscopio simple: tiene una sola lente."],
+ ["El microscopio compuesto","Tiene dos grupos de lentes: el ocular, donde pones el ojo, y los objetivos, cerca de la muestra. La muestra va en la platina, sobre un vidrio llamado portaobjetos. El aumento total se calcula multiplicando los dos: un ocular de 10x con un objetivo de 40x da 400 aumentos."],
+ ["Cómo se usa","Se empieza con el objetivo de menor aumento. Se enfoca con el tornillo grande y se afina con el pequeño. Después se cambia a un objetivo mayor. Con los de mayor aumento solo se usa el tornillo pequeño, para no romper la muestra."]],
+ q:[
+ ["El ocular es de 10x y el objetivo de 40x. ¿Cuál es el aumento total?","400",["50","4"],"Se multiplican: 10 × 40 = 400."],
+ ["¿Con qué objetivo se empieza a mirar?","Con el de menor aumento",["Con el de mayor aumento","Con cualquiera"],"Se ve una zona más grande y es más fácil enfocar."],
+ ["¿Qué instrumento mide mejor el volumen de un líquido?","La probeta",["El tubo de ensayo","El portaobjetos"],"Tiene una escala marcada."],
+ ["Se rompe un tubo con una sustancia. ¿Qué haces?","Aviso y no lo toco",["Lo recojo con la mano","Lo escondo en la basura"],"Puede cortar o quemar la piel."],
+ ["¿Dónde se coloca la muestra en el microscopio?","En la platina",["En el ocular","En el tornillo"],"Va sobre un portaobjetos."],
+ ["¿Por qué no se come en el laboratorio?","Porque la comida puede contaminarse",["Porque hace ruido","Porque el microscopio se calienta"],"Podrías tragar una sustancia peligrosa o un microbio."],
+ ["¿Por qué la lupa es un microscopio simple?","Porque tiene una sola lente",["Porque es más barata","Porque no aumenta nada"],"El compuesto usa dos grupos de lentes."]]},
+{id:"comunidad",t:"Agua y salud de la comunidad",plan:"1.º de secundaria · tercer trimestre",p:[
+ ["La salud no depende solo del médico","Influyen el agua, el aire, la vivienda, la comida, el trabajo y la educación. La salud de las personas, de los animales y del ambiente está conectada: a esa idea se la llama \"Una sola salud\"."],
+ ["Aguas residuales","Son las aguas usadas en casas, industrias y minas. Pueden llevar microbios, detergentes, aceites y metales. Si llegan al río sin tratar, contaminan el agua de riego y de consumo, y quitan oxígeno a los peces."],
+ ["Cómo se tratan","Primero unas rejas separan la basura. Luego el agua reposa y se hunden los sólidos. Después, bacterias útiles comen la materia orgánica. Al final se desinfecta. Un prototipo escolar con grava, arena y carbón aclara el agua, pero no la vuelve potable: nunca se bebe."],
+ ["Huellas","La huella hídrica es toda el agua que se usa para producir algo: hacer un kilo de carne de res necesita miles de litros. La huella de carbono cuenta los gases que calientan el planeta. Comprar menos, reparar y no desperdiciar comida reducen las dos."]],
+ q:[
+ ["¿Qué son las aguas residuales?","Las aguas ya usadas en casas e industrias",["El agua de los glaciares","El agua de lluvia en las nubes"],"Deben tratarse antes de volver al río."],
+ ["Un filtro de grava, arena y carbón dejó clara el agua sucia. ¿Se puede beber?","No, puede tener microbios",["Sí, porque ya es transparente","Sí, si no huele"],"El filtro casero no la desinfecta."],
+ ["En el tratamiento, ¿quiénes comen la materia orgánica?","Bacterias útiles",["Los virus","Los peces del río"],"Es la etapa biológica."],
+ ["¿Qué mide la huella hídrica?","El agua usada para producir algo",["La profundidad de un río","La lluvia de un año"],"Incluye agua que no vemos en el producto."],
+ ["¿Qué idea resume \"Una sola salud\"?","Personas, animales y ambiente se conectan",["Todos deben tomar el mismo remedio","Solo importa la salud de las personas"],"Por ejemplo, un río contaminado afecta a todos."],
+ ["¿Qué suele quitar oxígeno a los peces?","Aguas residuales sin tratar",["Árboles en la orilla","Piedras en el fondo"],"Las bacterias que descomponen los residuos gastan el oxígeno."],
+ ["¿Cuál acción reduce más de una huella a la vez?","No desperdiciar comida",["Cambiar de celular cada año","Dejar correr el grifo"],"Producir comida gasta agua y causa gases."]]},
+{id:"animales",t:"Vertebrados e invertebrados",plan:"Ampliación · currículo de España, 1.º a 3.º de ESO",p:[
+ ["Con columna o sin ella","Los vertebrados tienen columna vertebral. Los invertebrados no, y son la gran mayoría: más de 9 de cada 10 especies animales conocidas."],
+ ["Los vertebrados","Los peces respiran por branquias y suelen tener escamas. Los anfibios, como la rana, tienen piel húmeda y casi todos cambian de forma: es la metamorfosis. Los reptiles tienen escamas secas. Las aves tienen plumas y pico. Los mamíferos tienen pelo y alimentan a sus crías con leche. Aves y mamíferos mantienen estable su temperatura."],
+ ["Los invertebrados","Los artrópodos tienen patas articuladas y un esqueleto por fuera: insectos con 6 patas, arácnidos con 8, y también crustáceos y miriápodos. Los moluscos son de cuerpo blando, como el caracol. Los anélidos son gusanos con anillos, como la lombriz. También hay esponjas, medusas y estrellas de mar."],
+ ["Claves para identificar","Una clave dicotómica es una serie de preguntas con dos respuestas. Por ejemplo: ¿tiene columna? Sí. ¿Tiene plumas? No. ¿Tiene pelo? Sí. Entonces es un mamífero. El murciélago vuela, pero tiene pelo y da leche: es mamífero."]],
+ q:[
+ ["El murciélago vuela. ¿A qué grupo pertenece?","Mamíferos",["Aves","Insectos"],"Tiene pelo y alimenta a sus crías con leche."],
+ ["¿Cuántas patas tiene un arácnido?","Ocho",["Seis","Diez"],"Los insectos tienen seis."],
+ ["¿Qué vertebrado tiene la piel húmeda y pasa por metamorfosis?","La rana",["La lagartija","La gallina"],"Es un anfibio."],
+ ["¿Qué grupo reúne a la mayoría de las especies animales?","Los invertebrados",["Los mamíferos","Los peces"],"Son más de 9 de cada 10 especies conocidas."],
+ ["El caracol tiene el cuerpo blando. ¿Qué es?","Un molusco",["Un anélido","Un arácnido"],"También lo son los pulpos y las almejas."],
+ ["¿Qué característica comparten los artrópodos?","Patas articuladas y esqueleto externo",["Columna vertebral y pelo","Plumas y pico"],"Insectos, arácnidos, crustáceos y miriápodos."],
+ ["¿Qué es una clave dicotómica?","Preguntas con dos respuestas para identificar",["Un nombre científico de dos palabras","Una contraseña del laboratorio"],"En cada paso se descarta un grupo."]]},
+{id:"rocas",t:"Minerales, rocas y su ciclo",plan:"Ampliación · currículo de España, 1.º a 3.º de ESO",p:[
+ ["Mineral y roca","Un mineral es un sólido natural, inorgánico, con una composición y una estructura ordenada, como el cuarzo o la sal. Una roca es, por lo general, una mezcla de minerales, como el granito."],
+ ["Reconocer un mineral","Se observan el color, el brillo, la raya que deja y la dureza. La escala de Mohs va del 1 al 10: el talco es el más blando y el diamante el más duro. Si un mineral raya a otro, es más duro o igual de duro."],
+ ["Tres tipos de roca","Las ígneas se forman cuando el magma se enfría: rápido afuera, como el basalto; lento adentro, como el granito. Las sedimentarias se forman con capas de granos o restos que se compactan, como la arenisca y la caliza; en ellas hay fósiles. Las metamórficas cambian por el calor y la presión, sin fundirse, como el mármol y la pizarra."],
+ ["El ciclo y Bolivia","Una roca puede transformarse en otra durante millones de años. Bolivia tiene estaño, plata, zinc y oro en los Andes, y litio y sal en el Salar de Uyuni. En Cal Orck'o, cerca de Sucre, hay miles de huellas de dinosaurios en roca sedimentaria. La minería da trabajo, pero necesita controles para no contaminar."]],
+ q:[
+ ["¿Qué diferencia hay entre roca y mineral?","La roca suele ser una mezcla de minerales",["El mineral siempre es más grande","La roca siempre brilla"],"El granito, por ejemplo, tiene cuarzo, feldespato y mica."],
+ ["¿Qué roca se forma cuando el magma se enfría?","Ígnea",["Sedimentaria","Metamórfica"],"El basalto y el granito son ejemplos."],
+ ["¿En qué tipo de roca es más común hallar fósiles?","Sedimentaria",["Ígnea","Metamórfica"],"Los restos quedan enterrados entre capas."],
+ ["¿Cuál es el mineral más duro en la escala de Mohs?","El diamante",["El talco","El cuarzo"],"Tiene dureza 10. El talco tiene 1."],
+ ["El cuarzo raya al vidrio. ¿Qué indica eso?","Que el cuarzo es más duro",["Que el cuarzo es más blando","Que los dos son rocas ígneas"],"El más duro deja marca en el más blando."],
+ ["La caliza sometida a calor y presión se convierte en mármol. ¿Qué roca es el mármol?","Metamórfica",["Ígnea","Sedimentaria"],"Cambió sin llegar a fundirse."],
+ ["¿Qué se conserva en Cal Orck'o, cerca de Sucre?","Huellas de dinosaurios",["Un volcán activo","Una mina de diamantes"],"Quedaron marcadas en barro que se volvió roca."]]}
 ],
 [
 {id:"nutricion",t:"Cómo se nutren los seres vivos",plan:"2.º de secundaria · primer trimestre",p:[
@@ -347,6 +542,90 @@ const LECCIONES=[
  ["¿Qué hace la placenta?","Pasa oxígeno y nutrientes al bebé",["Produce los óvulos","Forma los huesos del bebé"],"Lo hace a través del cordón umbilical."],
  ["¿Cuánto dura un embarazo, aproximadamente?","40 semanas",["20 semanas","60 semanas"],"Se cuentan desde la última menstruación. Son unos nueve meses."],
  ["Una persona dijo que sí y después cambió de opinión. ¿Qué corresponde?","Respetar su decisión y parar",["Insistir, porque ya había aceptado","Enojarse hasta que acepte"],"El consentimiento se puede retirar en cualquier momento."],
- ["¿Qué método reduce el riesgo de embarazo y también el de muchas infecciones?","El condón",["Las pastillas anticonceptivas","Contar los días del ciclo"],"Las pastillas ayudan a evitar el embarazo, pero no protegen de infecciones."]]}
+ ["¿Qué método reduce el riesgo de embarazo y también el de muchas infecciones?","El condón",["Las pastillas anticonceptivas","Contar los días del ciclo"],"Las pastillas ayudan a evitar el embarazo, pero no protegen de infecciones."]]},
+{id:"movimiento",t:"Nervios, huesos y músculos",plan:"Ampliación · currículo de España, 1.º a 3.º de ESO",p:[
+ ["La función de relación","Sirve para notar lo que pasa y responder. Los sentidos captan, el sistema nervioso decide y los músculos o las glándulas actúan. El sistema endocrino también coordina, con hormonas: es más lento, pero su efecto dura más."],
+ ["El sistema nervioso","El encéfalo y la médula espinal forman el sistema nervioso central. Los nervios lo conectan con el resto del cuerpo. En el encéfalo, el cerebro piensa y recuerda, el cerebelo coordina el equilibrio, y el tronco del encéfalo controla la respiración y los latidos. Las neuronas son sus células."],
+ ["Reflejos","Si tocas algo caliente, retiras la mano antes de pensarlo. La orden sale de la médula espinal, sin esperar al cerebro. Eso es un acto reflejo, y te protege."],
+ ["El aparato locomotor","Una persona adulta tiene unos 206 huesos, que sostienen, protegen y fabrican células de la sangre. Las articulaciones los unen. Los músculos se sujetan a los huesos con tendones y trabajan en pareja: para doblar el brazo, el bíceps se contrae y el tríceps se relaja. Moverse, dormir y el calcio los fortalecen."]],
+ q:[
+ ["Tocas una olla caliente y retiras la mano sin pensar. ¿De dónde sale la orden?","De la médula espinal",["Del cerebelo","Del músculo"],"Es un acto reflejo: más rápido que una decisión."],
+ ["¿Qué parte coordina el equilibrio?","El cerebelo",["El fémur","El páncreas"],"Trabaja junto con el oído interno y la vista."],
+ ["Doblas el brazo. ¿Qué hace el tríceps?","Se relaja",["Se contrae igual que el bíceps","Se convierte en tendón"],"Los músculos trabajan en pareja: uno se contrae y el otro se relaja."],
+ ["¿Qué une los músculos a los huesos?","Los tendones",["Las neuronas","Las venas"],"Los ligamentos, en cambio, unen un hueso con otro."],
+ ["¿Cómo se llaman las células del sistema nervioso que transmiten señales?","Neuronas",["Glóbulos rojos","Plaquetas"],"Se comunican con señales eléctricas y químicas."],
+ ["¿Qué diferencia hay entre el sistema nervioso y el endocrino?","El endocrino es más lento y su efecto dura más",["El nervioso usa solo hormonas","El endocrino solo funciona de noche"],"El nervioso usa señales rápidas; el endocrino, hormonas en la sangre."],
+ ["¿Qué hacen los huesos además de sostener?","Fabrican células de la sangre",["Digieren alimentos","Producen insulina"],"Ocurre en la médula ósea, dentro de algunos huesos."]]},
+{id:"defensas",t:"Enfermedades y defensas",plan:"Ampliación · currículo de España, 1.º a 3.º de ESO",p:[
+ ["Dos grupos de enfermedades","Las infecciosas las causan microbios y muchas se contagian, como la gripe o la tuberculosis. Las no infecciosas no se contagian, como la diabetes, el asma o la mayoría de los cánceres. En ellas influyen los genes, el ambiente y los hábitos."],
+ ["Las barreras","La piel cierra el paso a los microbios. Los mocos los atrapan, las lágrimas y la saliva los atacan, y el ácido del estómago destruye muchos. Si algo pasa, algunos glóbulos blancos se los comen y aparece la inflamación."],
+ ["Defensas con memoria","Otros glóbulos blancos reconocen a cada microbio y fabrican anticuerpos a su medida. Después quedan células de memoria: si vuelve, la respuesta es más rápida. Las vacunas crean esa memoria sin pasar la enfermedad. Si casi todos se vacunan, también se protege a quienes no pueden hacerlo."],
+ ["Usar bien los antibióticos","Solo sirven contra bacterias. Si se toman sin necesidad o mal, sobreviven las bacterias más resistentes y el remedio deja de funcionar. En casos graves, un trasplante puede salvar una vida: depende de que alguien done sangre u órganos."]],
+ q:[
+ ["¿Qué enfermedad es infecciosa?","La tuberculosis",["La diabetes","El asma"],"La causa una bacteria y puede contagiarse."],
+ ["¿Qué son los anticuerpos?","Defensas hechas a la medida de un microbio",["Microbios que causan fiebre","Remedios que se compran sin receta"],"Los fabrican algunos glóbulos blancos."],
+ ["¿Cuál es una barrera externa del cuerpo?","La piel",["El hígado","La memoria"],"También los mocos, las lágrimas y la saliva."],
+ ["¿Cómo protege una vacuna?","Crea memoria sin pasar la enfermedad",["Mata todas las bacterias del cuerpo","Reemplaza a los glóbulos blancos"],"Así la respuesta es más rápida si llega el microbio."],
+ ["Tienes gripe, causada por un virus. ¿Te sirve un antibiótico?","No, solo sirve contra bacterias",["Sí, si tomas el doble","Sí, siempre que haya fiebre"],"Usarlo sin necesidad favorece bacterias resistentes."],
+ ["¿Por qué vacunarse ayuda también a otros?","Porque el microbio circula menos",["Porque la vacuna se contagia","Porque así hay más antibióticos"],"Protege a bebés y a personas que no pueden vacunarse."],
+ ["¿Qué pasa cuando las bacterias se vuelven resistentes?","El antibiótico deja de funcionar",["Las bacterias se convierten en virus","Las personas ya no se enferman"],"Por eso solo se toman con receta y como se indicó."]]},
+{id:"habitos",t:"Sueño, pantallas y adicciones",plan:"Ampliación · currículo de España, 1.º a 3.º de ESO",p:[
+ ["Salud completa","La Organización Mundial de la Salud define la salud como bienestar físico, mental y social, y no solo como no estar enfermo. Los hábitos de cada día la cuidan."],
+ ["Dormir y moverse","Entre los 13 y los 18 años se recomienda dormir de 8 a 10 horas; entre los 6 y los 12, de 9 a 12. Durante el sueño el cerebro ordena lo aprendido. También se aconsejan unos 60 minutos diarios de actividad física. Cuida la postura: no cargues la mochila en un solo hombro."],
+ ["Pantallas con control","La luz y los avisos del celular retrasan el sueño: déjalo fuera de la cama. Descansa la vista cada 20 minutos. No compartas datos ni fotos privadas, y cuenta a un adulto si alguien te molesta por internet."],
+ ["Drogas y adicción","El alcohol, el tabaco, los vapeadores y otras drogas cambian el sistema de recompensa del cerebro, que madura hasta cerca de los 25 años. Con el tiempo se necesita más cantidad: es la tolerancia. Al dejarla aparece malestar: es la abstinencia. Las apuestas en línea también pueden crear adicción. Es una enfermedad que se trata."]],
+ q:[
+ ["¿Cuántas horas se recomienda dormir a los 14 años?","De 8 a 10",["De 4 a 6","De 12 a 14"],"Es la recomendación entre los 13 y los 18 años."],
+ ["¿Qué es la salud, según la OMS?","Bienestar físico, mental y social",["No tener fiebre","Tener mucha fuerza"],"No es solo la ausencia de enfermedad."],
+ ["Una persona necesita cada vez más cantidad para sentir lo mismo. ¿Cómo se llama?","Tolerancia",["Abstinencia","Reflejo"],"Es una señal de alarma de adicción."],
+ ["¿Qué ayuda a dormir mejor?","Dejar el celular fuera de la cama",["Jugar en línea hasta tener sueño","Tomar bebidas con cafeína por la noche"],"La luz, los avisos y la cafeína retrasan el sueño."],
+ ["¿Por qué el sueño ayuda a estudiar?","El cerebro ordena lo aprendido",["El cerebro se apaga por completo","Los ojos memorizan en la oscuridad"],"Estudiar toda la noche suele dar peor resultado."],
+ ["¿Puede haber adicción sin una sustancia?","Sí, por ejemplo a las apuestas",["No, solo a las drogas ilegales","No, solo al alcohol"],"También actúan sobre el sistema de recompensa."],
+ ["¿Cuánta actividad física diaria se aconseja en la adolescencia?","Unos 60 minutos",["Unos 5 minutos","Unas 6 horas"],"Vale caminar rápido, jugar, bailar o ir en bicicleta."]]},
+{id:"manejo",t:"Cuidar bosques y cuencas",plan:"2.º de secundaria · tercer trimestre",p:[
+ ["Manejo integral","Manejar bien un bosque o una cuenca es usar sus recursos sin agotarlos y con acuerdo de quienes viven allí. No es prohibir todo ni usarlo todo: es planificar."],
+ ["El bosque","Se puede aprovechar madera eligiendo pocos árboles adultos y dejando semilleros. También hay productos que no obligan a talar, como la castaña, el cacao silvestre y la miel. El chaqueo es quemar el terreno para sembrar; sin control, y en época seca, causa incendios enormes, como los de la Chiquitania en 2019 y 2024."],
+ ["La cuenca","Arriba se protegen las nacientes y los bofedales. En las laderas se hacen terrazas y se reforesta con especies nativas, como la queñua. Abajo se respetan las orillas, porque el río necesita espacio cuando crece. Un comité con todas las comunidades reparte el agua y resuelve conflictos."],
+ ["Infografía","Una buena infografía explica un ecosistema con pocas palabras: un título claro, un dibujo central, flechas de quién se come a quién, amenazas, una acción posible y la fuente de los datos."]],
+ q:[
+ ["¿Qué es el manejo integral?","Usar los recursos con un plan, sin agotarlos",["Prohibir entrar al bosque para siempre","Vender el bosque a una sola empresa"],"Participan las comunidades que viven allí."],
+ ["¿Qué producto se obtiene sin talar el bosque?","La castaña",["La madera de mara","El carbón vegetal"],"Se recoge del suelo en la Amazonía boliviana."],
+ ["¿Por qué es peligroso el chaqueo en época seca?","Porque el fuego se descontrola",["Porque atrae demasiada lluvia","Porque el suelo se congela"],"Pastos y hojas secas arden muy rápido."],
+ ["¿Con qué conviene reforestar una ladera andina?","Con especies nativas, como la queñua",["Con plantas de selva","Con una sola especie traída de lejos"],"Están adaptadas al clima y dan refugio a la fauna local."],
+ ["¿Por qué no se debe construir en la orilla del río?","Porque el río necesita espacio cuando crece",["Porque el río atrae los sismos","Porque la orilla no recibe sol"],"Así se evitan inundaciones en las casas."],
+ ["¿Qué debe llevar siempre una infografía con datos?","La fuente de los datos",["Muchísimo texto","Un dibujo sin título"],"Así otros pueden comprobarlos."],
+ ["¿Quién debería participar en un comité de cuenca?","Las comunidades de arriba y de abajo",["Solo quienes viven arriba","Solo quienes venden agua"],"Lo que hace una parte afecta a la otra."]]},
+{id:"cielo",t:"Auroras, halos y vida en otros mundos",plan:"2.º de secundaria · tercer trimestre",p:[
+ ["El Sol por capas","En el núcleo del Sol se fusiona hidrógeno y se forma helio: de ahí sale su energía. Lo que vemos es la fotosfera, a unos 5.500 °C. Más afuera está la corona. Como es gas, no gira toda a la vez: el ecuador tarda unos 25 días y los polos, unos 35."],
+ ["Auroras y meteoros","El Sol lanza partículas: es el viento solar. El campo magnético de la Tierra las guía hacia los polos y, al chocar con el aire, brillan: son las auroras. Las lluvias de meteoros ocurren cuando la Tierra cruza el polvo que dejó un cometa."],
+ ["Halos","Un halo es un anillo alrededor del Sol o de la Luna. Se forma cuando la luz atraviesa cristales de hielo de nubes muy altas. No anuncia desgracias. Para verlo, tapa el Sol con un edificio y no lo mires directamente."],
+ ["¿Hay vida afuera?","La astrobiología estudia si puede haber vida en otros mundos. Busca agua líquida, energía y ciertos elementos químicos. Interesan Marte, que tuvo ríos, y Europa, una luna de Júpiter con un océano bajo el hielo. Hasta ahora no se ha confirmado vida fuera de la Tierra. Los lugares extremos, como salares y lagunas de altura, ayudan a imaginarla."]],
+ q:[
+ ["¿De dónde viene la energía del Sol?","De la fusión de hidrógeno en su núcleo",["De un fuego que quema carbón","De la luz que refleja la Luna"],"Al formarse helio se libera muchísima energía."],
+ ["¿Qué causa las auroras?","Partículas del Sol que chocan con el aire",["Luces de las ciudades del polo","Relámpagos muy lejanos"],"El campo magnético las guía hacia los polos."],
+ ["¿Qué forma un halo alrededor del Sol?","Cristales de hielo en nubes altas",["Humo de un volcán cercano","Una sombra de la Luna"],"La luz cambia de dirección al atravesarlos."],
+ ["¿Se ha confirmado vida fuera de la Tierra?","No, hasta ahora no",["Sí, en Marte","Sí, en la Luna"],"Se busca, pero todavía no hay pruebas confirmadas."],
+ ["¿Por qué interesa Europa, la luna de Júpiter?","Porque tiene un océano bajo el hielo",["Porque tiene bosques","Porque es la más cercana a la Tierra"],"El agua líquida es clave para la vida que conocemos."],
+ ["¿Cuándo hay una lluvia de meteoros?","Cuando la Tierra cruza polvo de un cometa",["Cuando la Luna se rompe","Cuando hay luna nueva"],"Los granos se queman en la atmósfera."],
+ ["¿Qué parte del Sol es la que vemos normalmente?","La fotosfera",["El núcleo","La corona"],"La corona se nota sobre todo en un eclipse total."]]},
+{id:"clima",t:"El cambio climático",plan:"Ampliación · currículo de España, 1.º a 3.º de ESO",p:[
+ ["Tiempo y clima no son lo mismo","El tiempo es lo que pasa hoy: llueve o hace sol. El clima es lo habitual en un lugar durante muchos años, por lo general 30. Un día frío no demuestra que el planeta no se esté calentando."],
+ ["Un abrigo que se vuelve grueso","El efecto invernadero es natural: el vapor de agua, el dióxido de carbono y el metano retienen calor. Sin él, la Tierra estaría congelada. El problema es que, al quemar petróleo, gas, carbón y bosques, añadimos gases y el abrigo se engrosa. El planeta ya se calentó algo más de 1 °C desde la segunda mitad del siglo XIX."],
+ ["En Bolivia","Los glaciares andinos se achican. Chacaltaya, cerca de La Paz, tuvo una pista de esquí y perdió su glaciar en 2009. También cambian las lluvias, y hay sequías e inundaciones más fuertes. Esto afecta el agua, la agricultura y la salud."],
+ ["Qué se puede hacer","Reducir las causas se llama mitigación: energía solar y eólica, transporte público, cuidar bosques. Prepararse para los efectos se llama adaptación: cosechar agua, semillas resistentes, alertas de inundación. Las grandes decisiones son de gobiernos y empresas, pero las acciones de todos suman."]],
+ q:[
+ ["¿Qué diferencia hay entre tiempo y clima?","El clima se mide en muchos años",["El tiempo se mide en siglos","No hay diferencia"],"Por lo general se usan promedios de 30 años."],
+ ["¿Es malo el efecto invernadero natural?","No, sin él la Tierra estaría congelada",["Sí, siempre enferma a las plantas","Sí, porque tapa la luz del Sol"],"El problema es aumentarlo con más gases."],
+ ["¿Qué pasó con el glaciar de Chacaltaya?","Desapareció en 2009",["Creció el doble","Se convirtió en volcán"],"Allí hubo una pista de esquí."],
+ ["¿Cuál es una acción de mitigación?","Usar energía solar en lugar de carbón",["Construir un muro contra inundaciones","Guardar agua para la sequía"],"La mitigación reduce las causas. Las otras son adaptación."],
+ ["Una comunidad siembra semillas que resisten la sequía. ¿Qué es?","Adaptación",["Mitigación","Extinción"],"Se prepara para los efectos."],
+ ["¿Qué gas sale de quemar petróleo, gas o carbón y retiene calor?","Dióxido de carbono",["Oxígeno","Argón"],"El metano también retiene calor."],
+ ["Hoy hizo mucho frío. ¿Demuestra que no hay calentamiento?","No, un día no es el clima",["Sí, lo demuestra","Sí, si también nevó"],"Hay que mirar el promedio de muchos años y lugares."]]}
 ]
+];
+// Los temas del menú, agrupados. Cada lección va en un solo grupo.
+const GRUPOS=[
+["🫀 Cuerpo y salud",["respirar","digestion","reproductor","medicina","pubertad","niveles","microbios","nutrientes","drogas","adolescencia","nutricion","problemas","sentidos","reproduccion","movimiento","defensas","habitos"]],
+["🌿 Seres vivos y ambiente",["pisos","fotosintesis","extincion","cadena","biodiversidad","semillas","vida","clasificar","celula","relaciones","laboratorio","animales","energia","biomas","manejo"]],
+["🌍 Tierra, agua y universo",["agua","solluna","saneamiento","emergencias","desastres","atmosfera","cuenca","aguasistemas","universo","suelo","comunidad","rocas","eclipses","cielo","clima"]]
 ];
