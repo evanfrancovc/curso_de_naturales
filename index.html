@@ -18,6 +18,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 a{color:#5b45e0}
 h2{margin:24px 0 0}
 h3{margin:0 0 6px}
+.grupo{margin:18px 0 -4px;font-size:16px}
 .card{background:#fff;border:2px solid #dad5f5;border-radius:14px;padding:16px;margin-top:12px}
 .ok{border-color:#2e9e5b;background:#eafaf0}.bad{border-color:#d9534f;background:#fdeeee}
 .preg{font-size:20px;font-weight:700;margin:0;overflow-wrap:anywhere}
@@ -101,9 +102,9 @@ function dibujo(d,{alTocar,mudo}={}){
  });
  return{svg,marcar:(i,clase)=>puntos[i].setAttribute("class","toca "+clase)};
 }
-function explorar(){
+function explorar(d){
  enMenu=false;$("vista").replaceChildren();
- const d=DIBUJOS[sel.nivel],m=dibujo(d,{alTocar:elegir}),zona=el("div",{className:"card"},p("Toca un número del dibujo o un nombre de la lista."));
+ const m=dibujo(d,{alTocar:elegir}),zona=el("div",{className:"card"},p("Toca un número del dibujo o un nombre de la lista."));
  zona.setAttribute("aria-live","polite");
  const botones=d.puntos.map(([n],i)=>{const b=btn(`${i+1}. ${n}`,()=>elegir(i));b.setAttribute("aria-pressed","false");return b});
  function elegir(i){
@@ -111,16 +112,16 @@ function explorar(){
   zona.replaceChildren(el("h3",{textContent:`${i+1}. ${d.puntos[i][0]}`}),p(d.puntos[i][3]));zona.scrollIntoView({block:"nearest"});
  }
  $("app").replaceChildren(btn("← Menú",menu,"sec"),el("h1",{textContent:"🔎 "+d.t}),el("div",{className:"card"},m.svg,p(d.nota,"tip")),zona,
-  el("ul",{className:"partes"},...botones.map(b=>el("li",{},b))),btn("🎯 Jugar: encuentra las partes",jugarDibujo));
+  el("ul",{className:"partes"},...botones.map(b=>el("li",{},b))),btn("🎯 Jugar: encuentra las partes",()=>jugarDibujo(d)));
  window.scrollTo(0,0);
 }
-function jugarDibujo(){
+function jugarDibujo(d){
  enMenu=false;$("vista").replaceChildren();
- const d=DIBUJOS[sel.nivel],orden=revolver(d.puntos.map((_,i)=>i),azar(semillaJuego())),fallos=[],hechos=new Set();let i=0,bien=0,listo=false;
+ const orden=revolver(d.puntos.map((_,i)=>i),azar(semillaJuego())),fallos=[],hechos=new Set();let i=0,bien=0,listo=false;
  const pregunta=el("p",{className:"preg"}),cuenta=p(""),pie=el("div");pie.setAttribute("role","status");
  const m=dibujo(d,{alTocar:tocar,mudo:true});
  function paso(){
-  if(i>=orden.length){terminar({tema:d.id,bien,total:orden.length,fallos,otra:jugarDibujo});return}
+  if(i>=orden.length){terminar({tema:d.id,bien,total:orden.length,fallos,otra:()=>jugarDibujo(d)});return}
   listo=false;d.puntos.forEach((_,j)=>m.marcar(j,hechos.has(j)?"acierto":""));
   cuenta.textContent=`${i+1} de ${orden.length}`;pregunta.textContent=`Toca: ${d.puntos[orden[i]][0]}`;pie.replaceChildren();
  }
@@ -171,7 +172,8 @@ function experimento(){
 function menu(){
  $("vista").replaceChildren();enMenu=true;
  const fijo=Cuenta.nivelFijo();if(fijo!==null)sel.nivel=fijo;
- const d=DIBUJOS[sel.nivel],toca=Cuenta.pendientes(k=>REPASO.has(k)),num=el("input",{id:"num",type:"number",min:1000,max:9999,value:semilla()});
+ if(!LECCIONES[sel.nivel].some(l=>l.id===sel.leccion))sel.leccion=LECCIONES[sel.nivel][0].id;
+ const toca=Cuenta.pendientes(k=>REPASO.has(k)),num=el("input",{id:"num",type:"number",min:1000,max:9999,value:semilla()});
  const numero=()=>Math.min(9999,Math.max(1000,Math.floor(+num.value)||semilla()));
  $("app").replaceChildren(
   el("p",{},enlace("/","← Todos los cursos")),
@@ -181,31 +183,34 @@ function menu(){
   toca.length?btn(`🔁 Repaso de hoy (${toca.length} ${toca.length===1?"pregunta":"preguntas"})`,()=>jugar({tema:"repaso",titulo:"Repaso de hoy",lote:()=>tandaRepaso(toca,semillaJuego())}))
    :p(Cuenta.hayRepaso()?"🔁 Hoy no toca repasar nada. ¡Vuelve mañana!":"🔁 Responde preguntas de un tema, y mañana tendrás tu primer repaso.","tip"),
   el("h2",{textContent:"Temas de "+NIVELES[sel.nivel]}),
-  ...LECCIONES[sel.nivel].map((l,i)=>btn(`📖 ${l.t}${trofeo(l.id,l.q.length)}`,()=>leer(i),"sec")),
+  ...GRUPOS.flatMap(([g,ids])=>{const suyas=LECCIONES[sel.nivel].map((l,i)=>[l,i]).filter(([l])=>ids.includes(l.id));
+   return suyas.length?[el("h3",{className:"grupo",textContent:g}),...suyas.map(([l,i])=>btn(`📖 ${l.t}${trofeo(l.id,l.q.length)}`,()=>leer(i),"sec"))]:[]}),
+  el("h3",{className:"grupo",textContent:"De todos los temas"}),
   btn("🔀 10 preguntas mezcladas"+trofeo("mezclado",10),()=>jugar({tema:"mezclado",titulo:"Mezclado",lote:()=>tandaMezclada(sel.nivel,semillaJuego(),Cuenta.vista)})),
   el("h2",{textContent:"Explorar y jugar"}),
-  btn("🔎 "+d.t,explorar,"sec"),
-  btn("🎯 Encuentra las partes"+trofeo(d.id,d.puntos.length),jugarDibujo,"sec"),
-  btn("🧩 Ordena los pasos"+trofeo("ordenar",ORDENAR[sel.nivel].length),jugarOrdenar,"sec"),
+  ...DIBUJOS[sel.nivel].map(d=>btn(`🔎 ${d.t}${trofeo(d.id,d.puntos.length)}`,()=>explorar(d),"sec")),
+  btn("🧩 Ordena los pasos"+trofeo("ordenar",4),jugarOrdenar,"sec"),
   btn("🧪 Experimento: "+EXPERIMENTOS[sel.nivel].t,experimento,"sec"),
   el("h2",{textContent:"Hojas para imprimir"}),
   ...lista("papel","Papel de tu impresora",[["carta","Carta"],["a4","A4"]]),
-  btn("📄 Dibujo para completar",hojaDibujo,"sec"),
-  btn("📄 Experimento",hojaExperimento,"sec"),
+  ...DIBUJOS[sel.nivel].map(d=>btn("📄 Dibujo: "+d.t,()=>hojaDibujo(d),"sec")),
+  btn("📄 Hoja del experimento",hojaExperimento,"sec"),
   el("label",{htmlFor:"num",textContent:"Número de hoja (el mismo número repite las mismas preguntas)"}),num,
-  ...LECCIONES[sel.nivel].map((l,i)=>btn(`📄 ${l.t}`,()=>hojaTema(i,numero()),"sec")),
+  ...lista("leccion","Lección",LECCIONES[sel.nivel].map(l=>[l.id,l.t])),
+  btn("📄 Imprimir la lección",()=>hojaTema(LECCIONES[sel.nivel].findIndex(l=>l.id===sel.leccion),numero()),"sec"),
   ...(OPCIONALES[sel.nivel].length?[el("h2",{textContent:"Lectura opcional"}),p("Cultura general. No es parte del curso ni de los exámenes.","tip"),...OPCIONALES[sel.nivel].map(l=>btn("🌐 "+l.t,()=>leerOpcional(l),"sec"))]:[]),
   el("details",{className:"card"},el("summary",{textContent:"ℹ️ De dónde salen los temas"}),
    el("ul",{},
     el("li",{},"Primaria: textos escolares del Ministerio de Educación, ",enlace("https://lapaz.bo/wp-content/uploads/2026/01/5to-ano-de-escolaridad-2025.pdf","5.º, 2025")," y ",enlace("https://lapaz.bo/wp-content/uploads/2026/01/6to-ano-de-escolaridad-2025.pdf","6.º, 2025"),"."),
     el("li",{},"Secundaria: plan oficial (RM 1040/2022), leído en Docentes App para ",enlace("https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/1/1","1.º")," y ",enlace("https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/2/1","2.º"),"."),
+    el("li",{},"Lecciones marcadas como ampliación: ",enlace("https://educagob.educacionfpydeportes.gob.es/curriculo/curriculo-lomloe/menu-curriculos-basicos/ed-secundaria-obligatoria/materias/biologia-geologia/criterios-evaluacion-primer-tercer-curso.html","currículo oficial de España"),", Biología y Geología. No están en el plan boliviano que consultamos."),
     el("li",{},"Paraba barba azul: ",enlace("https://datazone.birdlife.org/species/factsheet/blue-throated-macaw-ara-glaucogularis/text","BirdLife"),".")),
    p("Las lecciones, las preguntas, los dibujos y los juegos se hicieron para este curso. Si tu libro dice otra cosa, pregunta a tu profesora o profesor.","tip")));
 }
 function leer(i){
  enMenu=false;const l=LECCIONES[sel.nivel][i];
  const h=el("h1",{textContent:l.t,tabIndex:-1});
- $("app").replaceChildren(btn("← Menú",menu,"sec"),h,p("En los textos oficiales: "+l.plan,"tip"),
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),h,p("De dónde sale: "+l.plan,"tip"),
   el("div",{className:"card leccion"},...l.p.flatMap(([s,t])=>[el("h3",{textContent:s}),p(t)])),
   btn(`▶️ Responder ${l.q.length} preguntas`,()=>jugar({tema:l.id,titulo:l.t,leccion:l,lote:()=>tandaTema(sel.nivel,i,semillaJuego())})));
  window.scrollTo(0,0);h.focus({preventScroll:true});
@@ -266,8 +271,8 @@ function mostrarHojas(paginas){
  $("app").replaceChildren(btn("← Menú",menu,"sec"),el("h1",{textContent:"Hoja para imprimir"}),btn("🖨️ Imprimir",()=>window.print()),p("Imprime al 100 %. La última página tiene las respuestas: sepárala antes de resolver.","tip"));
  window.scrollTo(0,0);
 }
-function hojaDibujo(){
- const d=DIBUJOS[sel.nivel],t=`Naturales · ${NIVELES[sel.nivel]} · ${d.t}`;
+function hojaDibujo(d){
+ const t=`Naturales · ${NIVELES[sel.nivel]} · ${d.t}`;
  const tabla=lleno=>el("table",{},el("tr",{},...["N.º","Nombre",lleno?"Explicación":"¿Qué sabes de esta parte?"].map(x=>el("th",{textContent:x}))),
   ...d.puntos.map(([n,,,exp],i)=>el("tr",{},...[i+1,lleno?n:"",lleno?exp:""].map((x,c)=>{const td=el("td",{textContent:x});td.style.width=["10mm","42mm","auto"][c];if(!lleno)td.style.height="12mm";return td}))));
  mostrarHojas([[datos(),titulo(t),p("Escribe el nombre de cada número y algo que sepas. Palabras: "+d.puntos.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,"es")).join(", ")+"."),dibujo(d).svg,tabla(false),p(""),p(d.nota)],

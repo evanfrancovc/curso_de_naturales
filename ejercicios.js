@@ -16,8 +16,8 @@ function tandaMezclada(nivel,semilla,vista){
  const r=azar(semilla),l=revolver(PREGUNTAS[nivel].flat(),r);
  return(vista?[...l.filter(q=>!vista(q.k)),...l.filter(q=>vista(q.k))]:l).slice(0,10).map(q=>preparar(q,r));
 }
-// Los pasos salen siempre en un orden distinto del correcto.
+// 4 listas por ronda. Los pasos salen siempre en un orden distinto del correcto.
 function tandaOrdenar(nivel,semilla){
  const r=azar(semilla);
- return revolver(ORDENAR[nivel],r).map(([t,pasos,exp])=>{let m;do m=revolver(pasos,r);while(m.join()===pasos.join());return{t,pasos,mezcla:m,exp}});
+ return revolver(ORDENAR[nivel],r).slice(0,4).map(([t,pasos,exp])=>{let m;do m=revolver(pasos,r);while(m.join()===pasos.join());return{t,pasos,mezcla:m,exp}});
 }
