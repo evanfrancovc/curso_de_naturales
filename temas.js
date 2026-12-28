@@ -241,7 +241,20 @@ const LECCIONES=[
  ["¿Qué tiene un ecosistema que no tiene una comunidad?","El agua, el suelo y el clima",["Las plantas","Los animales"],"El ecosistema incluye también lo que no está vivo."],
  ["Dos árboles crecen muy juntos y se tapan la luz. ¿Qué relación es?","Competencia",["Mutualismo","Depredación"],"Los dos necesitan lo mismo."],
  ["Una orquídea vive sobre un árbol sin quitarle alimento. ¿Qué relación es?","Comensalismo",["Parasitismo","Depredación"],"Ella gana un lugar con luz y al árbol casi no le afecta."],
- ["¿Qué reduce tu huella de carbono?","Caminar en vez de ir en auto",["Quemar la basura en el patio","Dejar las luces encendidas"],"Se produce menos dióxido de carbono."]]}
+ ["¿Qué reduce tu huella de carbono?","Caminar en vez de ir en auto",["Quemar la basura en el patio","Dejar las luces encendidas"],"Se produce menos dióxido de carbono."]]},
+{id:"adolescencia",t:"Adolescencia: cambios y bienestar",plan:"1.º de secundaria · segundo trimestre",p:[
+ ["Una etapa completa","La adolescencia va más o menos de los 10 a los 19 años. La pubertad es su parte física: el cuerpo madura y puede llegar a reproducirse. También cambian las emociones, los intereses y la forma de pensar. La sexualidad es más que el cuerpo: incluye los afectos, la identidad, los valores y el respeto."],
+ ["El ciclo menstrual","Cada mes, más o menos, el útero prepara una capa interior llamada endometrio y un ovario suelta un óvulo: es la ovulación. Si no hay embarazo, esa capa sale con algo de sangre: es la menstruación, que suele durar de 2 a 7 días. Al principio el ciclo puede ser irregular. Es algo sano, no sucio ni vergonzoso. Si el dolor impide hacer la vida normal, conviene consultar."],
+ ["Identidad y respeto","La identidad de género es cómo se siente y se reconoce cada persona. Los estereotipos, como \"los hombres no lloran\", son ideas sociales y no reglas del cuerpo. Todas las personas merecen respeto, sin burlas ni discriminación."],
+ ["Relaciones que hacen bien","En una buena amistad hay confianza, escucha y libertad para decir que no. Nadie debe tocarte, presionarte ni pedirte fotos íntimas, tampoco por internet. Si pasa, no es tu culpa: cuéntalo a un adulto de confianza o acude a la Defensoría de la Niñez y Adolescencia."]],
+ q:[
+ ["¿Qué diferencia hay entre pubertad y adolescencia?","La pubertad es la parte física de la adolescencia",["La pubertad empieza cuando termina la adolescencia","Son dos palabras para la niñez"],"La adolescencia incluye además cambios emocionales y sociales."],
+ ["¿Qué es la menstruación?","La salida de la capa interior del útero",["Una herida dentro del ovario","Una enfermedad que se contagia"],"Ocurre cuando no hay embarazo y es parte de un ciclo sano."],
+ ["¿Qué ocurre en la ovulación?","Un ovario suelta un óvulo",["El útero suelta su capa interior","Se forman los espermatozoides"],"Suele ocurrir una vez en cada ciclo."],
+ ["Una chica de 12 años tiene ciclos irregulares desde hace unos meses. ¿Qué es lo más probable?","Que sea normal al principio",["Que esté muy enferma","Que haya comido algo malo"],"Los primeros años el ciclo suele variar. Si hay dudas o mucho dolor, se consulta."],
+ ["¿Qué es \"los hombres no lloran\"?","Un estereotipo",["Una ley de la biología","Un efecto de las hormonas"],"Llorar es una respuesta humana, de cualquier persona."],
+ ["Alguien te presiona para que le envíes una foto íntima. ¿Qué conviene hacer?","No enviarla y contarlo a un adulto de confianza",["Enviarla para que deje de insistir","Borrar todo y no decirle a nadie"],"Quien presiona es responsable, no tú. Guardar los mensajes puede servir como prueba."],
+ ["¿Cuál es una señal de una amistad saludable?","Puedes decir que no sin miedo",["Revisa tu celular todos los días","Te prohíbe tener otros amigos"],"Controlar no es una muestra de cariño."]]}
 ],
 [
 {id:"nutricion",t:"Cómo se nutren los seres vivos",plan:"2.º de secundaria · primer trimestre",p:[
@@ -321,6 +334,19 @@ const LECCIONES=[
  ["¿Qué árbol forma bosques a más de 4.000 metros en el Sajama?","La queñua",["El tajibo","La palmera"],"Es uno de los bosques más altos del mundo."],
  ["Una mina contamina la parte alta de un río. ¿A quién afecta?","También a los que viven río abajo",["Solo a los que viven arriba","A nadie, porque el agua se mueve"],"Por eso se cuida la cuenca completa."],
  ["¿Qué es un bioma?","Un conjunto de ecosistemas con clima y vegetación parecidos",["Un grupo de animales de la misma especie","Una planta que vive en la altura"],"La sabana y la selva tropical son ejemplos."],
- ["¿Qué es el Madidi?","Un área protegida",["Un volcán activo","Un salar"],"Es un parque nacional famoso por su biodiversidad."]]}
+ ["¿Qué es el Madidi?","Un área protegida",["Un volcán activo","Un salar"],"Es un parque nacional famoso por su biodiversidad."]]},
+{id:"reproduccion",t:"Reproducción humana y cuidado",plan:"2.º de secundaria · primer trimestre",p:[
+ ["Los órganos y las hormonas","En las mujeres, los ovarios guardan los óvulos y producen estrógeno y progesterona. Las trompas de Falopio los llevan hacia el útero, que se comunica con la vagina. En los hombres, los testículos producen espermatozoides y testosterona; estos salen por la uretra, en el pene. Casi siempre las mujeres tienen cromosomas XX y los hombres XY, aunque hay variaciones naturales."],
+ ["Del óvulo al bebé","Puede haber embarazo cuando hay una relación sexual con penetración vaginal y un espermatozoide se une a un óvulo: es la fecundación, y suele ocurrir en una trompa. La célula formada, el cigoto, se divide y se implanta en el útero. El embarazo dura unas 40 semanas. La placenta le pasa oxígeno y nutrientes al bebé por el cordón umbilical."],
+ ["Afecto, decisión y respeto","El enamoramiento y la atracción son parte de la vida, y cada persona tiene su ritmo. Toda relación necesita respeto y consentimiento: un sí libre, sin presión, que se puede retirar. Un adulto nunca debe tener contacto sexual con un menor: es un delito, y la culpa no es del menor."],
+ ["Prevenir riesgos","Un embarazo en la adolescencia tiene más riesgos para la salud y puede interrumpir los estudios. No tener relaciones sexuales evita el embarazo. Los métodos anticonceptivos reducen mucho esa posibilidad, y el condón también protege de muchas infecciones de transmisión sexual, como el VIH. Para dudas, habla con tu familia o con personal de salud."]],
+ q:[
+ ["¿Dónde ocurre normalmente la fecundación?","En una trompa de Falopio",["En la vagina","En la placenta"],"Después, el cigoto viaja hasta el útero."],
+ ["¿Qué producen los testículos?","Espermatozoides y testosterona",["Óvulos y progesterona","Orina e insulina"],"Los óvulos y la progesterona vienen de los ovarios."],
+ ["¿Cómo se llama la célula formada por el óvulo y el espermatozoide?","Cigoto",["Placenta","Endometrio"],"Se divide muchas veces y forma el embrión."],
+ ["¿Qué hace la placenta?","Pasa oxígeno y nutrientes al bebé",["Produce los óvulos","Forma los huesos del bebé"],"Lo hace a través del cordón umbilical."],
+ ["¿Cuánto dura un embarazo, aproximadamente?","40 semanas",["20 semanas","60 semanas"],"Se cuentan desde la última menstruación. Son unos nueve meses."],
+ ["Una persona dijo que sí y después cambió de opinión. ¿Qué corresponde?","Respetar su decisión y parar",["Insistir, porque ya había aceptado","Enojarse hasta que acepte"],"El consentimiento se puede retirar en cualquier momento."],
+ ["¿Qué método reduce el riesgo de embarazo y también el de muchas infecciones?","El condón",["Las pastillas anticonceptivas","Contar los días del ciclo"],"Las pastillas ayudan a evitar el embarazo, pero no protegen de infecciones."]]}
 ]
 ];
