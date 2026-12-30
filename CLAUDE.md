@@ -21,6 +21,7 @@ Las reglas completas están en el `CLAUDE.md` del repositorio de la página prin
 - Un cambio en `temas.js` puede cambiar las hojas ya impresas con el mismo número: avisa.
 - El avance vive en `public.progress` con `course = "naturales"`, y en `localStorage` con el prefijo `naturales:`. Si agregas un dato, agrégalo también en `juntar` y `falta` de `comun/v1/avance.js`, y prueba los seis cursos que lo usan.
 - Las preguntas son públicas: sirven para practicar, no para certificados.
+- `manual.html` es el manual para quien usa el curso (alumnos y papás); su estilo está en `comun/v1/manual.css` de la página principal. Si cambias un botón, una pantalla o una regla del curso, corrige también el manual. Cabe en dos hojas.
 
 ## Lo mínimo, si no puedes abrir las reglas completas
 
