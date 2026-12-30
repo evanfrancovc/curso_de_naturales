@@ -73,6 +73,7 @@ summary{cursor:pointer;font-weight:700}
 @media print{body{background:#fff;padding:0}.panel{display:none}#vista{overflow:visible}.hoja{margin:0;box-shadow:none;min-height:0;break-after:page}.hoja:last-child{break-after:auto}}
 /* Alto para tocarlo con el dedo */
 a[href="/"]{display:inline-block;padding:12px 0}
+.barra-curso{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.barra-curso a{display:inline-block;padding:12px 0}
 </style>
 <style id="papelcss"></style>
 </head>
@@ -195,7 +196,7 @@ function menu(){
  const toca=Cuenta.pendientes(k=>REPASO.has(k)),num=el("input",{id:"num",type:"number",min:1000,max:9999,value:semilla()});
  const numero=()=>Math.min(9999,Math.max(1000,Math.floor(+num.value)||semilla()));
  $("app").replaceChildren(
-  el("p",{},enlace("/","← Todos los cursos")),
+  el("p",{className:"barra-curso"},enlace("/","← Todos los cursos"),enlace("manual.html","📘 Manual")),
   el("h1",{textContent:"🌱 Curso de Ciencias Naturales"}),
   p(Cuenta.texto(),"tip"),
   ...(fijo===null?lista("nivel","Tu curso",NIVELES.map((t,i)=>[i,t])):[el("p",{},el("strong",{textContent:"Tu curso: "+NIVELES[fijo]}))]),
